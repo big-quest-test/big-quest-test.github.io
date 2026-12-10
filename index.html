@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-preset="peter" data-shadow="subtle" data-button="shadow" data-subjects="tiles" data-quest-display="bars" data-parent-head="child" data-notice="strip" data-dialog="surface">
+<html lang="en" data-preset="peter" data-palette="honig" data-shadow="subtle" data-button="shadow" data-subjects="tiles" data-quest-display="bars" data-parent-head="child" data-notice="strip" data-dialog="surface">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -602,6 +602,14 @@ body.bq{padding:0;height:auto;min-height:100vh;background:var(--bq-bg)}body.bq-c
 .bq .psrub .pst{display:inline;padding:0;border:0;border-radius:0;background:transparent;font:inherit;font-weight:700;overflow-wrap:anywhere}
 @media(max-width:520px){.bq .ppreview .bq-locked-row{display:grid;grid-template-columns:34px minmax(0,1fr)}.bq .ppreview .bq-locked-row > .bq-button{grid-column:1 / -1;justify-self:start}}
 @media(max-width:520px){.bq .pstatus-row > .pqchips{align-items:flex-start}#pProfileForm .pf-names{flex-direction:column}.bq .bq-preview-mapping-row{grid-template-columns:minmax(0,1fr)}}
+/* No-container fallback: existing targets and substantive school-table content retain their width. */
+@supports not (container-type: inline-size){
+ .bq .info-btn{line-height:1}
+ .bq .pschool .dt,.bq .pschool .dt thead,.bq .pschool .dt tbody{display:block}
+ .bq .pschool .dt tr{display:grid;grid-template-columns:minmax(0,1fr)}
+ .bq .pschool .dt th,.bq .pschool .dt td{display:block;width:auto}
+ .bq .pschool .dt td::before{content:attr(data-bq-table-label);display:block;color:var(--bq-muted)}
+}
 @media print{body.bq{background:white;color:black}}
 </style>
 <style data-bq-styleguide>
@@ -613,6 +621,8 @@ body.bq{padding:0;height:auto;min-height:100vh;background:var(--bq-bg)}body.bq-c
 :root {
   --bq-ink: #1b2333; --bq-muted: #4a5568; --bq-bg: #eef2fb; --bq-surface: #ffffff;
   --bq-soft: #f7f9fd; --bq-line: #d5dfee; --bq-button-line: #c9d5e8;
+  /* Rand von Eingabefeldern und Kästchen: mindestens 3:1 zur Fläche (WCAG 1.4.11; Peter, 08.12.2026). */
+  --bq-field-line: #7d8aa0;
   --bq-accent: #3b5bdb; --bq-on-accent: #ffffff; --bq-link: #3b5bdb;
   --bq-success: #17663a; --bq-success-bg: #eef7ef;
   --bq-warning: #7a4a00; --bq-warning-bg: #fff4e5;
@@ -647,7 +657,7 @@ body.bq{padding:0;height:auto;min-height:100vh;background:var(--bq-bg)}body.bq-c
 :root[data-theme="dark"] {
   color-scheme: dark;
   --bq-bg: #0f1626; --bq-surface: #1a2338; --bq-ink: #eef3fa; --bq-muted: #aebbd0;
-  --bq-line: #52627a; --bq-button-line: #52627a; --bq-soft: #27344e;
+  --bq-line: #52627a; --bq-button-line: #52627a; --bq-soft: #27344e; --bq-field-line: #7a889e;
   --bq-accent: #9db0ff; --bq-on-accent: #0f1626; --bq-link: #b0c0ff; --bq-focus: #b0c0ff;
   --bq-success: #b3f5cb; --bq-success-bg: #173929; --bq-warning: #ffe0a5; --bq-warning-bg: #463219;
   --bq-danger: #ffc8cc; --bq-danger-bg: #4b252b; --bq-info: #d5e0ff; --bq-info-bg: #2a395a;
@@ -698,6 +708,8 @@ body.bq{padding:0;height:auto;min-height:100vh;background:var(--bq-bg)}body.bq-c
 .bq-button--icon { width: max(44px,var(--bq-button-height)); padding: 5px; flex: none; font-size: 1.1em; }
 .bq-button--secondary { font-weight: 700; }
 .bq-button--small { font-size: .875em; }
+/* ⓘ wie in der App (.info-btn): Symbol- und Textknopf, ragt nicht über die Zeilenhöhe hinaus; Tippfläche bleibt 44 px. */
+.bq-button--info { margin: -10px -6px -10px 2px; vertical-align: middle; text-transform: none; }
 :root[data-button="shadow"] .bq-button:not(.bq-button--text) { box-shadow: var(--bq-shadow-strong); }
 .bq-button:active,.bq-button[data-state="active"] { transform: translateY(2px); box-shadow: none; }
 .bq-button:disabled,.bq-button[aria-disabled="true"],.bq-input:disabled,.bq-select:disabled,.bq-control:disabled {
@@ -713,7 +725,7 @@ body.bq{padding:0;height:auto;min-height:100vh;background:var(--bq-bg)}body.bq-c
 .bq-parent-title { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .bq-parent-title h2 { font-size: 20px; }
 .bq-field { display: grid; gap: 5px; min-width: 0; }
-.bq-input,.bq-select { max-width: 100%; padding: 6px 10px; background: var(--bq-surface); border: var(--bq-border) solid var(--bq-button-line); border-radius: var(--bq-radius); }
+.bq-input,.bq-select { max-width: 100%; padding: 6px 10px; background: var(--bq-surface); border: var(--bq-border) solid var(--bq-field-line); border-radius: var(--bq-radius); }
 .bq-select { font-size: .875em; font-weight: 700; }
 .bq-input { width: 100%; }
 .bq-language .bq-button[aria-pressed="true"],.bq-segments .bq-button[aria-pressed="true"] { outline: 2px solid var(--bq-focus); outline-offset: -2px; }
@@ -732,7 +744,7 @@ body.bq{padding:0;height:auto;min-height:100vh;background:var(--bq-bg)}body.bq-c
 .bq-switch--quest .bq-switch__track::before { width: 12px; height: 12px; }
 .bq-switch__label { min-width: 2.2em; font-size: .8125em; font-weight: 800; text-align: end; }
 .bq-switch:disabled,.bq-check:disabled { color: var(--bq-disabled-ink); cursor: not-allowed; background: var(--bq-disabled-bg); border-radius: var(--bq-radius); }
-.bq-check__box { width: 22px; height: 22px; border: 2px solid var(--bq-button-line); border-radius: 5px; background: var(--bq-surface); display: grid; place-items: center; font-weight: 800; }
+.bq-check__box { width: 22px; height: 22px; border: 2px solid var(--bq-field-line); border-radius: 5px; background: var(--bq-surface); display: grid; place-items: center; font-weight: 800; }
 .bq-check[aria-checked="true"] .bq-check__box,.bq-check[aria-checked="mixed"] .bq-check__box { background: var(--bq-accent); color: var(--bq-on-accent); border-color: var(--bq-accent); }
 .bq-check[aria-checked="true"] .bq-check__box::before { content: "✓"; }
 .bq-check[aria-checked="mixed"] .bq-check__box::before { content: "−"; }
@@ -789,7 +801,16 @@ body.bq{padding:0;height:auto;min-height:100vh;background:var(--bq-bg)}body.bq-c
 /* Glance lines are ordinary paragraphs; punctuation follows inline links directly. */
 .bq-back { justify-self: start; }
 .bq-pane-title { display: grid; gap: 4px; }
+/* Schmal ist der Normalfall: Browser ohne Container-Regeln (z. B. Safari vor iOS 16)
+   bekommen jeweils den folgenden @supports-Block, also immer die schmale Darstellung. */
 @container (max-width: 460px) {
+  .bq { padding: 10px; }
+  .bq-row { align-items: flex-start; }
+  .bq-list-row { align-items: flex-start; }
+  .bq-card { padding: min(var(--bq-pad), 14px); }
+  .bq-parent-header .bq-navigation { align-items: stretch; }
+}
+@supports not (container-type: inline-size) {
   .bq { padding: 10px; }
   .bq-row { align-items: flex-start; }
   .bq-list-row { align-items: flex-start; }
@@ -1038,7 +1059,7 @@ body.bq{padding:0;height:auto;min-height:100vh;background:var(--bq-bg)}body.bq-c
 /* Dialogabfolgen: wiederverwendbare Schritt-, Formular- und Prüfbausteine. */
 .bq-dialog-step { display: grid; gap: var(--bq-gap); min-width: 0; scroll-margin-block-start: 12px; }
 .bq .bq-step-label { display: flex; align-items: baseline; gap: 8px; font: 800 .875em/1.3 var(--bq-body); color: var(--bq-muted); margin-block-start: 12px; }
-.bq-step-label > span { color: var(--bq-link); font-family: var(--bq-heading); font-size: 1.4em; font-weight: 600; }
+.bq-step-label > span { flex: none; white-space: nowrap; color: var(--bq-link); font-family: var(--bq-heading); font-size: 1.4em; font-weight: 600; }
 .bq-flow-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 6px; }
 .bq-dialog-field > strong { font-size: .875em; }
 .bq-dialog-field > small { font-size: .8125em; }
@@ -1076,6 +1097,10 @@ body.bq{padding:0;height:auto;min-height:100vh;background:var(--bq-bg)}body.bq-c
 .bq-permission-options .bq-check__box { flex-shrink: 0; }
 .bq-demo-question { max-width: 550px; box-shadow: var(--bq-shadow-subtle); }
 @container (max-width: 460px) {
+  .bq-form-grid { grid-template-columns: 1fr; }
+  .bq-eval-mapping-row > div:first-child { flex-basis: 100%; }
+}
+@supports not (container-type: inline-size) {
   .bq-form-grid { grid-template-columns: 1fr; }
   .bq-eval-mapping-row > div:first-child { flex-basis: 100%; }
 }
@@ -1169,6 +1194,14 @@ body.bq{padding:0;height:auto;min-height:100vh;background:var(--bq-bg)}body.bq-c
   .bq-step-row > a { grid-column: 2; justify-self: start; }
   .bq-locked-row { flex-wrap: wrap; }
 }
+@supports not (container-type: inline-size) {
+  .bq-labeled-detail { grid-template-columns: minmax(0,1fr); gap: 6px; }
+  .bq-learning-track { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .bq-advice-grid { grid-template-columns: minmax(0,1fr); }
+  .bq-step-row { grid-template-columns: 22px minmax(0,1fr); gap: 5px 8px; }
+  .bq-step-row > a { grid-column: 2; justify-self: start; }
+  .bq-locked-row { flex-wrap: wrap; }
+}
 
 /* Text links outside horizontal action rows start where their reference
    content begins; adjacent inset panels align along the same row. */
@@ -1216,6 +1249,10 @@ body.bq{padding:0;height:auto;min-height:100vh;background:var(--bq-bg)}body.bq-c
 .bq-school-confirmation { max-width: 514px; min-width: 0; }
 .bq .bq-school-confirmation > h2 { font: 800 1.125em/1.3 var(--bq-body); }
 @container (max-width: 460px) {
+ .bq-child-quest--locked .bq-child-quest__status { flex-basis: 100%; }
+ .bq-child-quest--locked .bq-child-quest__status:has(.bq-school-asked) { flex-basis: auto; }
+}
+@supports not (container-type: inline-size) {
  .bq-child-quest--locked .bq-child-quest__status { flex-basis: 100%; }
  .bq-child-quest--locked .bq-child-quest__status:has(.bq-school-asked) { flex-basis: auto; }
 }
@@ -1298,22 +1335,29 @@ body.bq{padding:0;height:auto;min-height:100vh;background:var(--bq-bg)}body.bq-c
   .bq-practice-play { font-size:1.1em; }
   .bq-practice-copy strong { font-size:1.125em; }
 }
+@supports not (container-type: inline-size) {
+  .bq-practice-tile { gap:8px; padding:12px 10px; }
+  .bq-practice-icon { width:36px; height:36px; border-radius:10px; font-size:1.35em; }
+  .bq-practice-play { font-size:1.1em; }
+  .bq-practice-copy strong { font-size:1.125em; }
+}
 
 
 /* Lieferung 3 — entschieden 03.12.: compact parent navigation, popovers,
    quiet information and reusable confirmation for leaving Big Quest. */
-.bq-parent-bar { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 8px; min-width: 0; }
-.bq-parent-title { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; min-width: 0; }
+/* Kopfzeile Variante A (Peter, 07.12.2026): Bedienleiste oben, Elternzeile darunter. */
+.bq-parent-bar { display: flex; align-items: center; gap: 8px; min-width: 0; padding-bottom: 10px; border-bottom: 2px solid var(--bq-line); }
+.bq-parent-spacer { flex: 1 1 auto; }
+.bq-parent-flag { width: 44px; padding: 0; justify-content: center; flex: none; }
+.bq-flag { display: block; width: 28px; height: 17px; border-radius: 3px; box-shadow: 0 0 0 1px rgba(0,0,0,.15); }
+.bq-parent-kid { display: flex; align-items: center; gap: 4px; min-width: 0; }
+.bq-parent-title { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; min-width: 0; }
+.bq-parent-title h2 { white-space: nowrap; }
 .bq-parent-title h2 { font-size: 18px; }
 .bq-parent-child { padding-inline: 5px; border-color: transparent; text-align: start; font-size: 1rem; }
-.bq-parent-actions { display: flex; align-items: center; gap: 6px; }
 .bq-parent-popup { display: grid; gap: 6px; min-width: 0; padding-top: 8px; border-top: 1px solid var(--bq-line); }
 .bq-parent-item { width: 100%; justify-content: flex-start; text-align: start; }
 .bq-parent-item[aria-pressed="true"], .bq-parent-trigger[aria-expanded="true"] { outline: 2px solid var(--bq-focus); outline-offset: -2px; }
-.bq-parent-language { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: center; gap: 6px; }
-.bq-parent-language > span { grid-column: 1 / -1; }
-.bq-parent-language > button { justify-content: center; }
-.bq-parent-logout { border-top: 1px solid var(--bq-line); padding-top: 8px; margin-top: 4px; }
 .bq-quiet-lines { display: grid; gap: 5px; color: var(--bq-muted); font-size: .875em; }
 .bq-no-evaluation { display: none; }
 :root[data-overview-evaluation="without"] .bq-no-evaluation { display: block; }
@@ -1329,6 +1373,33 @@ body.bq{padding:0;height:auto;min-height:100vh;background:var(--bq-bg)}body.bq-c
 .bq-family-form .bq-input[aria-invalid="true"] { border-color: var(--bq-danger); }
 .bq-family-form [data-family-taken][aria-pressed="true"] { color: var(--bq-danger); background: var(--bq-danger-bg); border-color: var(--bq-danger); }
 :root[data-button] .bq-parent-child { box-shadow: none; }
+
+/* Lieferung 4 · Themenkachel: gleicher Baustein als echter Link. */
+a.bq-guide-tile { color: var(--bq-ink); text-decoration: none; min-width: 44px; min-height: 44px; }
+a.bq-guide-tile:focus-visible { outline: 3px solid var(--bq-focus); outline-offset: 2px; }
+[data-viewer-role="teacher"] [data-parent-edit-only] { display: none !important; }
+.bq-data-table { width: 100%; border-collapse: collapse; text-align: start; table-layout: fixed; }
+.bq-data-table th,.bq-data-table td { padding: 8px; border-bottom: 1px solid var(--bq-line); overflow-wrap: anywhere; text-align: start; }
+/* L4 · shared child-quest details, concept and handbook link recipe */
+.bq-quest-disclosure > summary > .bq-card-head { flex: 1 1 0; min-width: 0; }
+.bq-journey-stages { list-style: none; margin: 0; padding: 0; }
+.bq-concept-table { width: 100%; border-collapse: collapse; table-layout: fixed; text-align: start; }
+.bq-concept-table th, .bq-concept-table td { padding: 8px; border-bottom: 1px solid var(--bq-line); overflow-wrap: anywhere; text-align: start; }
+.bq-sheet-number-line { display: block; width: 100%; max-width: 400px; height: auto; fill: none; stroke: var(--bq-muted); }
+.bq-parent-bar + .bq-parent-menu { border-top: 0; padding-top: 0; padding-bottom: 10px; border-bottom: 2px solid var(--bq-line); }
+/* Zeilen mit Symbol: Umbruch eingerückt unter dem Text, nicht unter dem Symbol (Peter, 07.12.2026). */
+.bq-icon-line { display: grid; grid-template-columns: 1.5em minmax(0,1fr); column-gap: .6em; align-items: baseline; }
+
+/* Farbschema für Hintergrund und Kacheln, Eltern- und Kindersicht (Peter, 07.12.2026: Honig gewählt,
+ * Creme, Sand und Pfirsich bleiben als Alternativen). Nur im hellen Modus; „Kühl“ ist der bisherige Stand. */
+:root[data-palette="honig"]:not([data-theme="dark"]) { --bq-bg: #faf1d9; --bq-child-bg: #faf1d9; --bq-surface: #fffcf1; --bq-soft: #fdf6e2; --bq-line: #e8dbb3; --bq-button-line: #dccb98; --bq-field-line: #927d4b; --bq-info: #4a3f2a; --bq-info-bg: #efe5cf; }
+:root[data-palette="creme"]:not([data-theme="dark"]) { --bq-bg: #fff9ef; --bq-child-bg: #fff9ef; --bq-surface: #ffffff; --bq-soft: #fff4e3; --bq-line: #ede1cc; --bq-button-line: #e2d3b8; --bq-field-line: #9a8662; }
+:root[data-palette="sand"]:not([data-theme="dark"]) { --bq-bg: #f4eee3; --bq-child-bg: #f4eee3; --bq-surface: #fffcf6; --bq-soft: #faf5ec; --bq-line: #e3d8c6; --bq-button-line: #d9ccb6; --bq-field-line: #8f7d62; }
+:root[data-palette="pfirsich"]:not([data-theme="dark"]) { --bq-bg: #fbede3; --bq-child-bg: #fbede3; --bq-surface: #fff9f4; --bq-soft: #fef3ea; --bq-line: #eed7c7; --bq-button-line: #e4c8b4; --bq-field-line: #9a7b64; }
+
+/* Abzeichen · wofür: Abzeichen und Satz nebeneinander, bei wenig Platz untereinander. */
+.bq-badge-reason { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 0; }
+.bq-badge-reason > span:last-child { flex: 1 1 220px; min-width: 0; }
 </style>
 </head>
 <body class="bq bq-child-page">
@@ -4044,10 +4115,14 @@ function restoreReading(root, win, saved, translate=false) {
   else win.scrollTo(0,saved.y||0);
 }
 // Deliberately allowlist technical identifiers. Never echo server text, names, credentials or raw payloads.
-function syncRejectionDetails(storage, allowedAreas=new Set()) {
-  let list;try{list=JSON.parse(storage.getItem('bqt_abgleichVerworfen')||'[]');}catch(e){return [];}
+function syncRejectionDetails(storage, allowedAreas=new Set(), records) {
+  let list=records;if(list===undefined)try{list=JSON.parse(storage.getItem('bqt_abgleichVerworfen')||'[]');}catch(e){return [];}
   if(!Array.isArray(list))return [];
   const reasons={
+    format:['The entry format was not accepted.','Das Format des Eintrags wurde nicht übernommen.'],
+    'autor-unbekannt':['The author of the entry was not known.','Der Verfasser des Eintrags war nicht bekannt.'],
+    'stand-alt':['The entry refers to an earlier account state.','Der Eintrag bezieht sich auf einen früheren Kontostand.'],
+    'grund-fehlt':['The sync reported a rejection without a reason. The admin can check this diagnostic.','Der Abgleich meldete eine Ablehnung ohne Grund. Der Admin kann diese Diagnose prüfen.'],
     unterschrift:['The signature could not be verified.','Die Signatur konnte nicht geprüft werden.'],
     'eintrag-passt-nicht':['The entry did not match the expected content or assignment.','Der Eintrag passt nicht zum erwarteten Inhalt oder zur Zuordnung.'],
     entschluesseln:['The entry could not be decrypted.','Der Eintrag konnte nicht entschlüsselt werden.'],
@@ -4072,6 +4147,105 @@ function syncRejectionDetails(storage, allowedAreas=new Set()) {
     // Only the defined opaque event/device ID formats, no arbitrary backend text.
     id:safe(v.id,/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i)
   }));
+}
+
+// A device-local reading receipt, scoped to the current grown-up. It contains
+// only the stored record's identity fields, never an event, payload or credential.
+// Time/ID/reason are part of the identity: a new rejection at a full history cap
+// must reappear even when the number of saved records has not changed.
+function syncRejectionIdentity(v){return JSON.stringify(['bereich','kennung','id','grund','typ','am','beobachtung'].map(k=>typeof v[k]==='string'?v[k]:null));}
+function syncRejectionReceipts(storage,actor){
+  if(!actor)return [];
+  try{const v=JSON.parse(storage.getItem('bqt_'+actor+'__syncRejectionsRead')||'[]');return Array.isArray(v)?v.filter(x=>typeof x==='string'):[];}catch(e){return [];}
+}
+function unreadSyncRejections(storage,actor,list){
+  const remaining=new Map();for(const id of syncRejectionReceipts(storage,actor))remaining.set(id,(remaining.get(id)||0)+1);
+  return list.filter(v=>{const id=syncRejectionIdentity(v),n=remaining.get(id)||0;if(!n)return true;remaining.set(id,n-1);return false;});
+}
+function acknowledgeSyncRejections(storage,actor,list){
+  if(!actor)return false;
+  const old=syncRejectionReceipts(storage,actor),counts=new Map();for(const id of old)counts.set(id,(counts.get(id)||0)+1);
+  const current=new Map();for(const v of list){const id=syncRejectionIdentity(v);current.set(id,(current.get(id)||0)+1);}
+  for(const[id,n]of current)counts.set(id,Math.max(n,counts.get(id)||0));
+  try{storage.setItem('bqt_'+actor+'__syncRejectionsRead',JSON.stringify([...counts].flatMap(([id,n])=>Array(n).fill(id))));return true;}catch(e){return false;}
+}
+
+// Device-local observations, separate from the retained rejection history. A
+// report boundary is an actual completed producer call, never a date cutoff.
+const syncObservationKey='bqt_abgleichBeobachtung';
+// App orchestration may perform several real reader passes for one operation.
+// Observe their combined outcome once; direct producer calls keep their boundary.
+const syncObservationBatches=new WeakMap();
+function beginSyncRejectionObservation(storage){
+  if(syncObservationBatches.has(storage))throw new Error('sync observation already running');
+  const batch={reports:[],removed:new Set()};syncObservationBatches.set(storage,batch);return batch;
+}
+function finishSyncRejectionObservation(storage,batch,now,complete=true){
+  if(syncObservationBatches.get(storage)!==batch)throw new Error('stale sync observation');
+  syncObservationBatches.delete(storage);
+  if(!batch.reports.length)return null;
+  const bereiche={},verworfen=[],counts=new Map();
+  for(const report of batch.reports){
+    Object.assign(bereiche,report.bereiche);
+    const seen=new Map();
+    for(const record of report.verworfen){
+      const id=syncRejectionIdentity(record),n=(seen.get(id)||0)+1;seen.set(id,n);
+      if(n>(counts.get(id)||0)){verworfen.push(record);counts.set(id,n);}
+    }
+    for(const[area,result]of Object.entries(report.bereiche))if(result?.fehler==='geloescht')batch.removed.add(area);
+  }
+  const current=verworfen.filter(v=>!batch.removed.has(v?.bereich));
+  for(const[area,result]of Object.entries(bereiche)){
+    if(batch.removed.has(area)){delete bereiche[area];continue;}
+    bereiche[area]={...result,verworfen:current.filter(v=>v.bereich===area)};
+    if(!complete)bereiche[area].vollstaendig=false;
+  }
+  const report={...batch.reports.at(-1),bereiche,verworfen:current};
+  forgetSyncRejectionAreas(storage,batch.removed);
+  observeSyncRejections(storage,report,now);return report;
+}
+function syncObservationRead(storage){
+  try{const x=JSON.parse(storage.getItem(syncObservationKey)||'null');return x&&x.v===1&&Number.isSafeInteger(x.folge)&&Array.isArray(x.aktuell)&&x.bereiche&&typeof x.bereiche==='object'?x:null;}catch(e){return null;}
+}
+function observeSyncRejections(storage,report,now){
+  if(!report||!report.bereiche||!Array.isArray(report.verworfen)||!Number.isFinite(now))return null;
+  const batch=syncObservationBatches.get(storage);
+  if(batch){batch.reports.push({...report,bereiche:{...report.bereiche},verworfen:report.verworfen.map(v=>({...v}))});return null;}
+  const old=syncObservationRead(storage),folge=(old?.folge||0)+1,am=new Date(now).toISOString();
+  const aktuell=report.verworfen.map(v=>({...v,grund:typeof v.grund==='string'&&v.grund.trim()&&v.grund!=='unknown'?v.grund:'grund-fehlt',am,beobachtung:String(folge)}));
+  const bereiche={...(old?.bereiche||{})};
+  for(const [area,b]of Object.entries(report.bereiche)){
+    if(b?.fehler==='geloescht'){delete bereiche[area];continue;}
+    const previous=bereiche[area]||{};
+    bereiche[area]={...previous,beobachtet:folge};
+    // Only the producer can attest that it actually completed this area. An
+    // unrelated, failed, skipped or incomplete result cannot resolve a record.
+    if(b?.vollstaendig===true&&b.ok===true&&!b.fehler&&!b.ausgelassen&&Array.isArray(b.verworfen)&&!b.verworfen.length)bereiche[area].erledigt=folge;
+  }
+  if(aktuell.length){let history;try{history=JSON.parse(storage.getItem('bqt_abgleichVerworfen')||'[]');}catch(e){history=[];}
+    storage.setItem('bqt_abgleichVerworfen',JSON.stringify((Array.isArray(history)?history:[]).concat(aktuell).slice(-1000)));
+  }
+  const next={v:1,folge,am,aktuell,bereiche};storage.setItem(syncObservationKey,JSON.stringify(next));return next;
+}
+function currentSyncRejections(storage,allowedAreas=new Set()){
+  const observed=syncObservationRead(storage);return observed?observed.aktuell.filter(v=>v&&typeof v==='object'&&allowedAreas.has(v.bereich)):[];
+}
+function syncRejectionResolved(storage,record){
+  const observed=syncObservationRead(storage),sequence=Number(record?.beobachtung);
+  // Legacy history has no observed ordering; its former outcome stays unknown.
+  return Number.isSafeInteger(sequence)&&sequence>0&&Number.isSafeInteger(observed?.bereiche[record.bereich]?.erledigt)&&observed.bereiche[record.bereich].erledigt>sequence;
+}
+
+// Called only by existing authorized local-removal paths. Preserve unrelated
+// accounts, current rows, resolution facts and the observation sequence.
+function forgetSyncRejectionAreas(storage,areas){
+  const removed=new Set(areas),batch=syncObservationBatches.get(storage);
+  if(batch)for(const area of removed)batch.removed.add(area);
+  const previous=syncObservationRead(storage);if(!previous)return false;
+  const aktuell=previous.aktuell.filter(v=>!removed.has(v?.bereich));
+  const bereiche=Object.fromEntries(Object.entries(previous.bereiche).filter(([area])=>!removed.has(area)));
+  if(aktuell.length===previous.aktuell.length&&Object.keys(bereiche).length===Object.keys(previous.bereiche).length)return false;
+  storage.setItem(syncObservationKey,JSON.stringify({...previous,aktuell,bereiche}));return true;
 }
 
 /* ---- Modul practice-settings (src/module/practice-settings.mjs) ---- */
@@ -4112,31 +4286,44 @@ function practiceFallback(items, assessment, available) {
 }
 
 /* ---- Modul parent-loading (src/module/parent-loading.mjs) ---- */
-// One configurable threshold; callers supply actual sync and child-cache checks.
+// One total parent-open deadline, also used to bound each storage request.
 const PARENT_LOAD_TIMEOUT_MS = 15000;
+function parentLoadAbortError(){return Object.assign(new Error('Operation cancelled'),{name:'AbortError',code:'offline'});}
+function parentLoadAwait(work,signal){
+  return new Promise((resolve,reject)=>{
+    const abort=()=>{cleanup();reject(parentLoadAbortError());},cleanup=()=>signal?.removeEventListener('abort',abort);
+    const promise=typeof work==='function'?Promise.resolve().then(()=>{if(signal?.aborted)throw parentLoadAbortError();return work();}):Promise.resolve(work);
+    promise.then(value=>{cleanup();if(signal?.aborted)reject(parentLoadAbortError());else resolve(value);},error=>{cleanup();reject(error);});
+    if(signal?.aborted)abort();else signal?.addEventListener('abort',abort,{once:true});
+  });
+}
+function createParentLoadOperation({signal,clock=globalThis,timeout=PARENT_LOAD_TIMEOUT_MS}={}){
+  const controller=new AbortController(),abort=()=>controller.abort();
+  if(signal?.aborted)abort();else signal?.addEventListener('abort',abort,{once:true});
+  const timer=timeout===null?null:clock.setTimeout(abort,timeout);
+  return{signal:controller.signal,abort,check(){if(controller.signal.aborted)throw parentLoadAbortError();},wait:work=>parentLoadAwait(work,controller.signal),close(){if(timer!==null)clock.clearTimeout(timer);signal?.removeEventListener('abort',abort);}};
+}
 function createParentLoading({sync,children,ready,isCurrent,progress,open,status,clock=globalThis,timeout=PARENT_LOAD_TIMEOUT_MS}) {
-  let generation=0,timer=null,opened=false,latest=null,refresh=null;
-  const clear=()=>{if(timer!==null)clock.clearTimeout(timer);timer=null;};
-  const cancel=()=>{generation++;clear();latest=null;refresh=null;};
+  let generation=0,operation=null,opened=false,latest=null,refresh=null;
+  const cancel=()=>{generation++;operation?.abort();operation?.close();operation=null;latest=null;refresh=null;};
   const start=async()=>{
-    cancel();const run=generation;opened=false;let scanVersion=0,synced=false;
+    cancel();const run=generation,scope=createParentLoadOperation({clock,timeout});operation=scope;opened=false;let scanVersion=0,synced=false;
     const active=()=>generation===run&&isCurrent();
     const show=value=>{if(!active())return;latest=value;status(value);if(!opened){opened=true;open(value);}};
+    scope.signal.addEventListener('abort',()=>{if(active()){scanVersion++;show({...latest,state:'error',code:'BQ-3001'});}});
     const scan=async(allowOpen)=>{
       const version=++scanVersion,ids=[...new Set(children())];let loaded=0,failed=false;
-      if(!active())return;latest={state:'loading',loaded,total:ids.length};progress(latest);
-      try { await Promise.all(ids.map(async id=>{if(await ready(id)){if(failed||!active()||version!==scanVersion)return;loaded++;latest={state:'loading',loaded,total:ids.length};progress(latest);}})); }
-      catch(error) { failed=true;if(active()&&version===scanVersion){clear();show({...latest,state:'error',code:'BQ-3001'});}return; }
+      if(!active()||scope.signal.aborted)return;latest={state:'loading',loaded,total:ids.length};progress(latest);
+      try { await scope.wait(()=>Promise.all(ids.map(async id=>{if(await scope.wait(()=>ready(id,{signal:scope.signal}))){if(failed||!active()||version!==scanVersion)return;loaded++;latest={state:'loading',loaded,total:ids.length};progress(latest);}}))); }
+      catch(error) { failed=true;if(active()&&version===scanVersion)show({...latest,state:'error',code:'BQ-3001'});return; }
       if(!active()||version!==scanVersion||!allowOpen)return;
-      if(loaded===ids.length){clear();show({state:'ready',loaded,total:ids.length});}
-      else if(opened)show({state:'pending',loaded,total:ids.length});
+      if(loaded===ids.length){scope.close();show({state:'ready',loaded,total:ids.length});}
     };
     refresh=()=>scan(synced);
-    latest={state:'loading',loaded:0,total:null};progress(latest);
-    timer=clock.setTimeout(()=>show({...latest,state:'pending'}),timeout);
-    scan(false).catch(()=>{}); // real cached progress is visible while the network is still pending
-    try{await sync();if(!active())return;synced=true;await scan(true);}
-    catch(error){if(!active())return;clear();show({...latest,state:'error',code:'BQ-3001'});}
+    latest={state:'loading',loaded:0,total:null};progress(latest);status(latest);
+    scan(false).catch(()=>{});
+    try{await scope.wait(sync({signal:scope.signal}));if(!active()||scope.signal.aborted)return;synced=true;await scan(true);}
+    catch(error){if(!active())return;scanVersion++;scope.close();show({...latest,state:'error',code:'BQ-3001'});}
   };
   return Object.freeze({start,cancel,refresh:()=>refresh?.(),get state(){return latest;}});
 }
@@ -6817,7 +7004,8 @@ function githubTokenSpeichern(ablage, token) {
 }
 
 /* ---------- the storage ---------- */
-function githubSpeicher({ repo, token, fetch: holer = globalThis.fetch, now = () => Date.now(), basis = GITHUB_API, zweig = 'main', wurzel = '' } = {}) {
+function githubSpeicher(options={}){return ghsSpeicher(options,{bekannt:new Set(),baeume:new Map(),schluesselOrdner:new Map(),schluesselTexte:new Map(),ordner:{etag:null,bereiche:new Map()},zaehler:{gesamt:0,unveraendert:0,je:{GET:0,PUT:0,DELETE:0}}});}
+function ghsSpeicher({ repo, token, fetch: holer = globalThis.fetch, now = () => Date.now(), basis = GITHUB_API, zweig = 'main', wurzel = '', signal } = {},cache) {
   if (typeof repo !== 'string' || !GHS_REPO.test(repo) || repo.includes('..')) throw ghsFehler('ungueltig');
   if (typeof token !== 'string' || !GHS_TOKEN.test(token)) throw ghsFehler('ungueltig');
   if (typeof holer !== 'function' || typeof now !== 'function') throw ghsFehler('ungueltig');
@@ -6825,7 +7013,7 @@ function githubSpeicher({ repo, token, fetch: holer = globalThis.fetch, now = ()
   if (typeof zweig !== 'string' || !GHS_ZWEIG.test(zweig) || zweig.includes('..')) throw ghsFehler('ungueltig');
   if (typeof wurzel !== 'string' || !GHS_WURZEL.test(wurzel)) throw ghsFehler('ungueltig');
   const api = basis.replace(/\/+$/, '') + '/repos/' + repo;
-  const zaehler = { gesamt: 0, unveraendert: 0, je: { GET: 0, PUT: 0, DELETE: 0 } };
+  const zaehler = cache.zaehler;
 
   /* repo path -> URL part (every segment encoded: area names contain ":") */
   const pfad = (...teile) => (wurzel ? wurzel + '/' : '') + teile.join('/');
@@ -6849,24 +7037,20 @@ function githubSpeicher({ repo, token, fetch: holer = globalThis.fetch, now = ()
     if (etag) headers['If-None-Match'] = etag;
     if (body !== undefined) headers['Content-Type'] = 'application/json';
     zaehler.gesamt++; zaehler.je[methode]++;
-    let r;
-    try {
-      r = await holer(url, { method: methode, headers, body: body === undefined ? undefined : JSON.stringify(body), cache: 'no-store' });
-    } catch {
-      throw ghsFehler('offline');
-    }
-    const status = r.status;
-    if (status === 304) { zaehler.unveraendert++; return { status, daten: null, etag }; }
-    let daten = null;
-    try { daten = await r.json(); } catch { daten = null; }
-    if (status === 429 || status === 403) {
-      const w = ghsWartezeit(r);
-      if (status === 429 || w !== null) throw ghsFehler('limit', { wartezeit: w === null ? GHS_LIMIT_MS : w });
-      throw ghsFehler('zugang');
-    }
-    if (status === 401) throw ghsFehler('zugang');
-    if (status >= 500 || status === 0) throw ghsFehler('offline');
-    return { status, daten, etag: r.headers.get('etag') };
+    const request=createParentLoadOperation({signal});
+    try{
+      let r;
+      try { r=await request.wait(()=>holer(url,{method:methode,headers,body:body===undefined?undefined:JSON.stringify(body),cache:'no-store',signal:request.signal})); }
+      catch { throw ghsFehler('offline'); }
+      request.check();const status=r.status;
+      if(status===304){zaehler.unveraendert++;return{status,daten:null,etag};}
+      let daten=null;try{daten=await request.wait(()=>r.json());}catch{request.check();}
+      request.check();
+      if(status===429||status===403){const w=ghsWartezeit(r);if(status===429||w!==null)throw ghsFehler('limit',{wartezeit:w===null?GHS_LIMIT_MS:w});throw ghsFehler('zugang');}
+      if(status===401)throw ghsFehler('zugang');
+      if(status>=500||status===0)throw ghsFehler('offline');
+      return{status,daten,etag:r.headers.get('etag')};
+    }finally{request.close();}
   }
 
   /* file -> null | { text, sha } */
@@ -6921,16 +7105,16 @@ function githubSpeicher({ repo, token, fetch: holer = globalThis.fetch, now = ()
 
   /* ---------- bundles ---------- */
   const bpfad = (bereich, g, nr) => pfad('events', bereich, g, nr + '.json');
-  const bekannt = new Set();                // "area/device/nr" known to exist (files are deleted only with the whole area: removeArea)
-  const baeume = new Map();                 // tree sha -> Map(device -> count); a tree never changes
-  let ordner = { etag: null, bereiche: new Map() };   // folder events: area -> tree sha
+  const bekannt = cache.bekannt;                // "area/device/nr" known to exist (files are deleted only with the whole area: removeArea)
+  const baeume = cache.baeume;                 // tree sha -> Map(device -> count); a tree never changes
+  const ordner = cache.ordner;   // folder events: area -> tree sha
 
   /* bundles per device in an area: Map(device -> count of 1..n without gap). ohneNachfrage (a sitzung, see below): the
      folder events was asked a moment ago - its list is taken as it is */
   async function standVon(bereich, ohneNachfrage = false) {
     if (!ohneNachfrage || !ordner.etag) {
       const r = await ordnerHolen(pfad('events'), ordner.etag);
-      if (!r.unveraendert) ordner = { etag: r.etag, bereiche: new Map(r.eintraege.filter((e) => e.type === 'dir').map((e) => [e.name, e.sha])) };
+      if (!r.unveraendert) Object.assign(ordner,{ etag: r.etag, bereiche: new Map(r.eintraege.filter((e) => e.type === 'dir').map((e) => [e.name, e.sha])) });
     }
     const sha = ordner.bereiche.get(bereich);
     if (!sha) return new Map();
@@ -7001,8 +7185,8 @@ function githubSpeicher({ repo, token, fetch: holer = globalThis.fetch, now = ()
   // task "Abgleich in der App": the folder of an area's keys is asked with its ETag (unchanged -> 304, free), and a key
   // file is fetched only when its sha is new (a file with the same sha has the same content) - so a sync without news
   // costs no request against the hourly limit here either
-  const schluesselOrdner = new Map();       // area -> { etag, eintraege }
-  const schluesselTexte = new Map();        // blob sha -> text
+  const schluesselOrdner = cache.schluesselOrdner;       // area -> { etag, eintraege }
+  const schluesselTexte = cache.schluesselTexte;        // blob sha -> text
   async function keys(bereich) {
     ghsId(bereich);
     const alt = schluesselOrdner.get(bereich);
@@ -7160,7 +7344,7 @@ function githubSpeicher({ repo, token, fetch: holer = globalThis.fetch, now = ()
       }
       // what this access knew about the area is gone with it
       for (const k of [...bekannt]) if (k.startsWith(bereich + '/')) bekannt.delete(k);
-      ordner = { etag: null, bereiche: new Map() };
+      Object.assign(ordner,{ etag: null, bereiche: new Map() });
       schluesselOrdner.delete(bereich);
       if (!offen) return out;
       if (v === GITHUB_VERSUCHE - 1) throw ghsFehler('offline');
@@ -7182,6 +7366,7 @@ function githubSpeicher({ repo, token, fetch: holer = globalThis.fetch, now = ()
     ghsId(name);
     const zugang = {
       geraet: name,
+      mitSignal: signal=>ghsSpeicher({repo,token,fetch:holer,now,basis,zweig,wurzel,signal},cache).geraet(name),
       put: (bereich, g, b) => put(name, bereich, g, b),
       list: (bereich, seit) => list(bereich, seit),
       get, keys, putKey, directory, putDirectory,
@@ -7621,6 +7806,7 @@ function gabZiel(ablage, ziel) {
 async function gabBereich(o, area, ziel, anker, stand) {
   const { zugang, personen, geraet, now, heute, verzeichnis } = o;
   const bericht = { ok: true, fehler: null, aktion: null, gesendet: 0, neu: 0, verworfen: [], ohneSchluessel: 0, inDieApp: 0 };
+  let gelesen=false,wartend=false;
   let t = now;                                                          // own new events: one millisecond apart, in order
   const zeit = (ab) => { t = Math.max(t, ab || 0); return new Date(t++).toISOString(); };
   // task "Neuer Schluessel": while the admission of this area still has a person's old keys (offen), he signs with them
@@ -7645,6 +7831,7 @@ async function gabBereich(o, area, ziel, anker, stand) {
     const leser = reihe.find((pid) => gabObj(eintraege) && Object.prototype.hasOwnProperty.call(eintraege, pid));
     if (leser) {
       const h = await bereichHolen(stand, { zugang, ich: leser, ...schl(leser), anker, now });
+      gelesen=!!(h.schluessel.aktuell&&h.schluessel.keys.has(h.schluessel.aktuell));wartend=h.wartend.length>0;
       bericht.neu = h.neu;
       bericht.verworfen = h.verworfen.map((v) => ({ bereich: area, ...v }));
     }
@@ -7811,6 +7998,8 @@ async function gabBereich(o, area, ziel, anker, stand) {
   // read) - the app must keep alt
   const angekuendigt = (pid) => !stand.ausgang.some((x) => x.event.type === 'member_added' && x.event.author === pid && x.event.payload.person === pid);
   if (Object.keys(personen).some((pid) => personen[pid].alt && (offen(pid) || !angekuendigt(pid) || (!bericht.ok && zul === null)))) bericht.erneuerungOffen = true;
+  bericht.leer=!!((gelesen||bericht.aktion==='angelegt')&&bericht.ok&&!bericht.fehler&&!bericht.ohneSchluessel&&!bericht.zurueckgehalten&&!bericht.erneuerungOffen&&!bericht.veraltet&&!bericht.verworfen.length&&!stand.ausgang.length&&!stand.unterwegs&&!stand.log.some(x=>bereichVonEreignis(x.event)!=='*'));
+  bericht.vollstaendig=!!(gelesen&&!wartend&&o.inDieApp&&bericht.ok&&!bericht.fehler&&!bericht.ohneSchluessel&&!bericht.zurueckgehalten&&!bericht.erneuerungOffen&&!bericht.veraltet&&!stand.ausgang.length&&!stand.unterwegs);
   return bericht;
 }
 
@@ -7893,10 +8082,7 @@ async function geraetAbgleichen({ ablage, zugang, personen, kinder = [], familie
     if (b.zurueckgehalten) out.zurueckgehalten = (out.zurueckgehalten || 0) + b.zurueckgehalten;
     if (b.veraltet) (out.veraltet || (out.veraltet = [])).push(b.veraltet);
   }
-  if (out.verworfen.length) {
-    const alt = gabListe(gabJson(ablage, GERAETEABGLEICH_SPEICHER.verworfen, []));
-    ablage.setItem(GERAETEABGLEICH_SPEICHER.verworfen, JSON.stringify(alt.concat(out.verworfen.map((v) => ({ ...v, am: new Date(now).toISOString() }))).slice(-GERAETEABGLEICH_VERWORFEN_MAX)));
-  }
+  observeSyncRejections(ablage,out,now);
   return out;
 }
 
@@ -8681,6 +8867,7 @@ function kindLokalEntfernen({ ablage, kind } = {}) {
   }
   const bereiche = ['kind:lern', 'kind:privat', 'schule', 'eltern:allg', 'person'].map((a) => bereichName(a, kind));
   for (const g of grants) { try { bereiche.push(bereichName('freigabe', g)); } catch (e) { /* not a grant id */ } }
+  forgetSyncRejectionAreas(ablage,bereiche);
   const weg = bereiche.filter((a) => Object.prototype.hasOwnProperty.call(st, a));
   for (const a of weg) delete st[a];
   if (weg.length) ablage.setItem(GERAETEABGLEICH_SPEICHER.staende, JSON.stringify(st));
@@ -8733,6 +8920,7 @@ function elternLokalEntfernen({ ablage, konto, now, behalten = {} } = {}) {
   }
   const alle = [bereichName('person', konto.kennung)];
   if (v.familie && !bleibenF.has(v.familie)) { out.familie = v.familie; alle.push(bereichName('familie', v.familie)); }
+  forgetSyncRejectionAreas(ablage,alle);
   const st = eldJson(ablage, GERAETEABGLEICH_SPEICHER.staende, {});
   if (eldObj(st)) {
     const weg = alle.filter((a) => Object.prototype.hasOwnProperty.call(st, a));
@@ -9286,7 +9474,7 @@ const KINDDATEN_STELLEN = Object.freeze([
   ['pendingAdmission', 'geraet'], ['pendingEvents', 'geraet'],
   ['bridgeNext', 'geraet'], ['dayOffset', 'geraet'], ['vorRueckspielen', 'geraet'], ['session', 'geraet'], ['sessionPrev', 'geraet'],
   ['adultSession', 'geraet'], ['adultUnlock', 'geraet'], ['pw_', 'geraet', 1], ['parentPin', 'geraet'], ['migr', 'geraet'], ['lastSeen', 'geraet'], ['kidsHere', 'geraet'],
-  ['evDevice', 'geraet'], ['schluessel', 'geraet'], ['abgleich', 'geraet'], ['abgleichVerworfen', 'geraet'], ['geraetEntfernen', 'geraet'],
+  ['evDevice', 'geraet'], ['schluessel', 'geraet'], ['abgleich', 'geraet'], ['abgleichVerworfen', 'geraet'], ['abgleichBeobachtung', 'geraet'], ['geraetEntfernen', 'geraet'],
   ['kontoListe', 'geraet'], ['UpdateTo', 'geraet'], ['audio', 'geraet', 1], ['konto', 'geraet'],
 ].map(([key, bereich, praefix]) => Object.freeze({ key, bereich, praefix: praefix === 1 })));
 
@@ -20335,8 +20523,8 @@ async function anmKindBereit({ ablage, zugang, konto, now }) {
   }
 }
 
-/* Parent loading: an absent/new area is pending; an unreadable saved cache is a real load failure. */
-function anmKindDatenGeladen({ ablage, kind, bericht }) {
+/* Parent readiness is presentation state, not child admission or a producer completion claim. */
+function anmKindDatenGeladen({ ablage, kind, bericht, allowEmpty=false }) {
   const unreadable = () => { const error = new Error('Progress cache could not be read.'); error.code = 'BQ-3001'; return error; };
   let states;
   try { const raw=ablage.getItem(GERAETEABGLEICH_SPEICHER.staende);states=JSON.parse(raw==null?'{}':raw); }
@@ -20346,9 +20534,10 @@ function anmKindDatenGeladen({ ablage, kind, bericht }) {
   for(const type of ['kind:lern','kind:privat','schule','eltern:allg']){
     const area=type+':'+kind,st=states[area],report=bericht?.bereiche?.[area];
     if(report && report.fehler && report.fehler!=='geloescht')throw unreadable();
-    if(st===undefined){ready=false;continue;}
+    const empty=allowEmpty&&report?.leer===true&&report.ok===true&&!report.fehler&&!report.ausgelassen&&report.ohneSchluessel===0;
+    if(st===undefined){if(!empty)ready=false;continue;}
     if(!st || typeof st!=='object' || st.bereich!==area || !Array.isArray(st.log))throw unreadable();
-    if(st.merker===null || st.merker===undefined || report&&report.ok!==true)ready=false;
+    if((st.merker===null||st.merker===undefined)&&!empty || report&&report.ok!==true || report?.fehler==='geloescht')ready=false;
   }
   return ready;
 }
@@ -20493,9 +20682,9 @@ function anmNativeGeraet({ postMessage, verbunden, pruefen, uebernehmen } = {}) 
 }
 
 /* Set by the build (werkzeug/version.mjs) inside the encrypted vault; null when opened unbuilt. */
-const APP_VERSION={"n":357,"major":0,"minor":165,"patch":2,"kanal":"beta","hash":"0d150b2","date":"07.12.2026 09:32","draft":false};
+const APP_VERSION={"n":384,"major":0,"minor":166,"patch":0,"kanal":"beta","hash":"de7ef7e","date":"10.12.2026 13:51","draft":false};
 /* Set by the build (werkzeug/releases.mjs) inside the encrypted vault; null when opened unbuilt. */
-const APP_RELEASES=[{"version":"V 0.165.2 (Betaversion)","date":"07.12.2026 09:32","epics":[],"stories":[],"bugfixes":[{"de":"Geschlossene Learning goals nennen Ihre Wahl oder die tatsächliche Evaluationsstufe. Die drei Knöpfe „Zu Automatisch wechseln“ verwenden den Hauptknopf; bestehende Quest-Klappzustände, manuelle Gruppen und Übungsregeln bleiben gleich.","en":"Closed Learning goals explain your choice or the actual evaluation grade. The three “Switch to Automatic” return buttons use the primary style; existing quest disclosure state, manual groups and practice rules stay the same."},{"de":"Abgeschlossene Hintergrundprüfungen ersetzen geöffnete Rückfragen nicht mehr unnötig. Wird eine Rückfrage beim Aktualisieren der Ansicht geschlossen, kehrt der Fokus zu ihrem aktuellen Auslöser zurück.","en":"Completed background checks no longer unnecessarily replace open confirmations. If refreshing a view cancels a confirmation, focus returns to its current trigger."},{"de":"Hilfe und die drei Menüziele sind echte Links für das ausgewählte Kind und kennzeichnen die aktuelle Seite. Kompakte Fachpfeile und die innere Aktionszeile der Quest-Details folgen ihren ursprünglichen gemeinsamen Bausteinen.","en":"Help and the three menu destinations use real links for the selected child and identify the current page. Compact subject arrows and the inner quest action row follow their original shared components."},{"de":"Nebenaktionen, Häkchen, Quest-Schalter und die bestehende Kachel Practise Today behalten nach Aktualisierungen ihre gemeinsame Gestaltung. In Quest-Details stehen Herkunft, Übungsstand und Fortschritt in den vorgesehenen Zeilen.","en":"Secondary actions, checkboxes, quest switches and the existing Practise Today tile now retain their shared styles after updates. Quest source and practice rows align their labels, ratings and progress."},{"de":"Die Hilfe gliedert ihre Antworten und die vollständige Zuordnung von Standards zu Quests für Eltern; Lehrkräfte und Admins mit Schulfreigabe finden die Zuordnung weiter unter den Evaluations. Evaluations-Details lassen sich mit der Tastatur aufklappen; ausstehende Evaluations folgen der bewerteten Liste. Beim Prüfen des Textes stehen Senden und Abbrechen nebeneinander.","en":"Help groups its answers and the complete standard-to-quest catalogue for parents; teachers and admins with school access retain the catalogue below evaluations. Evaluation details use keyboard-accessible native disclosures; pending evaluations follow the evaluated list. Review text has adjacent Send and Cancel actions."},{"de":"Die Übersicht zeigt den tatsächlichen Titelfortschritt und die letzten Inhaltsdaumen. Bei kompakten Learning-goal-Zeilen bleibt der ausführliche Verlauf in der bestehenden Fachansicht erreichbar. Familie und Abzeichen nutzen die gemeinsamen Bausteine.","en":"The overview shows actual title progress and recent content choices. Compact Learning-goal rows retain the detailed history in the existing subject view. Family and badge rows use the shared components."}]},{"version":"V 0.165.1 (Betaversion)","date":"","epics":[],"stories":[],"bugfixes":[{"de":"Die Aufgabensteuerung gliedert Fokusthemen, zusätzliche und abgeschlossene Learning goals mit Fach, Herkunft und Aktionen. Moduswechsel nutzen eine zugeordnete Rückfrage. Evaluations haben kompakte Zusammenfassungen und gegliederte Details.","en":"Practice settings now group focus topics, extra Learning goals and completed goals with their subjects, sources and actions. Mode changes use a nearby confirmation. Evaluations use compact summaries and grouped details."},{"de":"Der Lernverlauf unterscheidet erledigte, aktuelle und zukünftige Schritte korrekt. Schulische Ausgangspunkte, Sechseranzeige, Statistik, Hilfethemen, Zusatzinhalte und Kinder-Questlisten verwenden die gemeinsamen Bausteine. Lernregeln und gespeicherte Daten bleiben gleich.","en":"Learning journey steps now distinguish completed, current and future stages correctly. School starting points, the six-answer indicator, statistics, help topics, optional content and child quest lists use the shared design components. Learning rules and saved records stay the same."}]},{"version":"V 0.165 (Betaversion)","date":"","epics":[],"stories":[{"de":"Der Elternbereich hat eine kompakte Kindauswahl, Hilfe und ein Menü mit ausgeschriebenen Sprachen. Die Übersicht zeigt, wer die Aufgaben wählt, und bietet ohne eingetragene Evaluation einen direkten Einstieg.","en":"The grown-ups area has a compact child selector, Help and a menu with language words. The overview shows who chooses the tasks and offers a direct evaluation entry when none has been added."},{"de":"Ein Kind wird auf einer Karte angelegt; der vorgeschlagene Benutzername bleibt änderbar. Erste Schritte, kurze Antworten, Über Big Quest und Informationen zum Exportieren und Löschen haben feste Orte. Vor dem Verlassen von Big Quest oder dem Öffnen unterstützter Teilen-Funktionen erklärt eine Rückfrage direkt am Auslöser, was geschieht.","en":"Add a child on one card with an editable user name suggested from the first name. First steps, quick answers, About Big Quest and export/delete information have clear places. Before leaving Big Quest or opening supported sharing options, a nearby question explains what happens."}],"bugfixes":[]},{"version":"V 0.164 (Betaversion)","date":"","epics":[],"stories":[{"de":"Eltern- und Kinderbereich verwenden jetzt einheitliche Farben, Schriften, Karten und Bedienelemente. Hell und Dunkel folgen dem Gerät, auch beim Wechsel in der geöffneten Ansicht.","en":"The grown-ups and children’s areas now use consistent colors, fonts, cards and controls. Light and dark appearance follow the device, including changes while Big Quest is open."}],"bugfixes":[{"de":"Bedienelemente und eigenständige Links haben mindestens 44 × 44 Pixel große Tippflächen; Links im Fließtext behalten den normalen Zeilenabstand. Geschlossene Hilfekarten bleiben kompakt. Texte, Lernregeln und Navigation bleiben wie in 0.163; Elternmenü und Seitenaufbau folgen in einem getrennten Schritt.","en":"Controls and standalone links have at least 44 × 44 pixel targets; links within prose keep the normal line spacing. Closed help cards remain compact. Existing text, learning rules and navigation stay as in 0.163; the parent menu and page structure are a separate next step."}]},{"version":"V 0.163 (Betaversion)","date":"","epics":[],"stories":[{"de":"Die Einstellungen sind nach Kind und Familie gegliedert. Fünf Extras lassen sich ausschalten. Familien können die erste Anmeldung eines neuen Kindes auf diesem Gerät öffnen; das Elternteil wird abgemeldet, ein Geschwisterkind bleibt verfügbar.","en":"Settings are grouped by child and family. Five optional extras can be turned off. Families can start a new child’s first login on this device after logging the parent out; an existing sibling remains available."},{"de":"Geburtstage verwenden nur Tag und Monat. Eltern können Profilfelder einzeln leeren, auch das Emoji. Beim Öffnen des Elternbereichs erhält ein aktueller alter Geburtstag mit Jahr einen neuen Eintrag ohne Jahr. Historische signierte Einträge bleiben bis zum Speicherwechsel unverändert.","en":"Birthdays use only day and month. Parents can clear individual profile fields, including the emoji. On parent entry, a current historical birthday with a year gets a new yearless entry. Historical signed records remain unchanged until the storage migration."},{"de":"Sicherungen lassen sich im Ereignisbau zurückspielen und einmal rückgängig machen, einschließlich Ersetzen der Aufnahmen und Wiederherstellen der vorherigen Auswahl nach einem Neustart. Ungültige Aufnahmen und fehlgeschlagene Schreibvorgänge melden einen Fehler statt einen falschen Erfolg. Erreichte Titel, Sterne, höhere Abzeichenstände und der Wissensbaum bleiben; ein Erstbonus wird nicht erneut vergeben. BQ-5001, BQ-5002 und BQ-5003 erklären unpassende Sicherungsdateien.","en":"Backups restore in the event build and can be undone once, including replacing recordings and restoring their previous set after a reload. Invalid audio and failed writes are reported without claiming skipped recordings were saved. Earned titles, stars, badge maxima and knowledge-tree growth stay; discovery bonuses are not awarded twice. BQ-5001, BQ-5002 and BQ-5003 explain unsuitable backup files."}],"bugfixes":[{"de":"Gewählte Inhaltsdaumen sind hervorgehoben und zeigen kurz Thanks! Wiederholtes Tippen schreibt keinen weiteren Daumen. Kalenderdateien verweisen auf die laufende Big-Quest-Adresse. Einladungen verwenden neutrale Texte und Benutzername.","en":"Selected content thumbs are highlighted and briefly say Thanks! Repeated taps do not write another vote. Calendar files point to the running Big Quest address. Invitations use neutral wording and User name."},{"de":"Quest-Freigaben verwenden Schalter und die Anzahl freier Quests. Der Ladefortschritt folgt der gespeicherten Sprache, beim Sprachwechsel bleibt die Lesestelle erhalten und der aktive Fokusmodus ist sichtbar. Fachnamen entsprechen dem Kinderbereich; der Elternbereich beginnt mit seiner eigenen Kopfzeile. Die Lehrkraft-Ansicht zeigt den Lesezugriff mit Enddatum; die Rollenprüfung bleibt als eigener Sicherheitsauftrag offen. Das Finden neuer entfernter moderner Konten und die Zustellung bleiben eine bestehende Produktgrenze.","en":"Quest access uses toggles and available-quest counts. Loading progress follows the saved language, language changes retain the reading position, and the active focus mode is visible. Subject names match the child’s app, and the grown-ups area starts with its own header. Teacher views show read-only access and its end date; role verification remains open as a separate security task. Fresh remote modern-account discovery and delivery remain an existing product limitation."}]},{"version":"V 0.162.1 (Betaversion)","date":"","epics":[],"stories":[{"de":"Jedes verfügbare Adventstürchen zeigt nach jeder Antwort eine bebilderte Folge von Nussknacker und Mausekönig. Beim erneuten Öffnen lässt sie sich direkt in der Lesesprache des Kindes lesen. Alle 24 mitgelieferten Bilder sind auch offline enthalten.","en":"Each available Advent door now reveals one illustrated episode of The Nutcracker and the Mouse King after either answer. Read it again directly in the child’s reading language. All 24 supplied illustrations are included for offline reading."}],"bugfixes":[]},{"version":"V 0.162 (Betaversion)","date":"","epics":[],"stories":[{"de":"Evaluations & Aufgabensteuerung bündelt Evaluations, Fokus, Learning goals, Quest-Freigaben und Übungsblätter. Wechsel zwischen Automatisch und Manuell fragen nach. Ohne Evaluation folgt der Fokus dem Übungsstand oder dem ganzen Startpaket.","en":"Evaluations & Practice Settings brings evaluations, focus, Learning goals, quest access and practice sheets together. Automatic and Manual changes ask first. Without an evaluation, focus follows your child’s practice progress or the full starter set."},{"de":"Vor dem Senden einer Evaluation an Claude (Anthropic, USA) ersetzt Big Quest die Namen der Familienkinder auf diesem Gerät. Eltern prüfen den bearbeitbaren Text und erlauben den Versand für genau diese Evaluation. Dafür ist die aktualisierte iPad-Hülle erforderlich; manuelle Eingabe bleibt verfügbar.","en":"Before sending an evaluation to Claude (Anthropic, USA), Big Quest replaces family children’s names on this device. Parents review the editable text and give permission for that one evaluation. The updated iPad shell is required; manual entry stays available."},{"de":"Kinder melden eine gesperrte Coming-up-Quest mit „We did this at school!“. Eltern erhalten die Meldung und können freigeben oder „Nicht jetzt“ wählen. Die Elternanmeldung wartet auf die Daten aller Kinder, mit Ladefortschritt, Wartehinweis und Hilfe bei Problemen.","en":"Children can report a locked Coming up quest with “We did this at school!” Parents receive the request and can turn on the quest or choose Not now. Parent login waits for all children’s data, with loading progress, a pending notice and recovery help if needed."}],"bugfixes":[]},{"version":"V 0.161.2 (Betaversion)","date":"","epics":[],"stories":[{"de":"Der Adventskalender zeigt 24 Weihnachtspäckchen mit festlichen Bildern und dem Nikolaus am 6. Dezember. Türnummern und Haken geöffneter Türchen bleiben sichtbar. Vertraute Fragen und Witze begleiten jedes verfügbare Türchen.","en":"The Advent calendar has 24 Christmas gift doors with festive illustrations and Saint Nicholas on December 6. Door numbers and opened checkmarks stay visible. Familiar questions and jokes accompany each available door."}],"bugfixes":[]},{"version":"V 0.161.1 (Betaversion)","date":"","epics":[],"stories":[],"bugfixes":[{"de":"Der Elternbereich behält Lesepositionen und offene Abschnitte beim Zurückkehren und beim Sprachwechsel. Quest-Karten und Hilfeabschnitte starten geschlossen, mit einheitlichen Aufklapppfeilen und klaren Themenlinks. Big-Quest-Kopf und Motto erscheinen auch im Erwachsenenbereich.","en":"The grown-ups area keeps reading positions and open sections when navigating back or changing language. Quest cards and help sections start closed, with consistent disclosure arrows and clear topic links. The Big Quest heading and motto are also shown for grown-ups."},{"de":"BQ-1001 bietet einen Wiederholungsversuch nur am aktuellen, berechtigten Fehlerhinweis. BQ-3002 erklärt gespeicherte Abgleichzurückweisungen mit gespeichertem Grund und Zeitpunkt, ehrlichem Status und manuellem Adminweg. Ablehnungsverlauf und Sicherheitsprüfungen bleiben erhalten.","en":"BQ-1001 offers a retry only at the current, authorized error notice. BQ-3002 explains saved sync rejections with their recorded reason and time, an honest status, and a manual admin route. Existing rejection records and security checks stay in place."}]},{"version":"V 0.161.0 (Betaversion)","date":"","epics":[],"stories":[{"de":"Die Elternübersicht führt direkt zu einzelnen Quests. Fachseiten zeigen Assessment, Lernverlauf und festgehaltene Erfolge; Aufgaben lassen sich ohne gespeicherte Antworten ansehen. Die Hilfe bietet erste Schritte, kurze Antworten und Meldungen mit Lösungen; die bisherigen Übungssteuerungen bleiben im Übergang erreichbar.","en":"The grown-ups overview now links directly to individual quests. Subject pages show assessments, learning journeys and retained achievements, with task previews that do not save answers. Help has first steps, quick answers and messages with solutions; existing practice controls remain available during the transition."}],"bugfixes":[{"de":"Der Adventskalender erscheint vom 1. bis 24. Dezember unter den Fächern. Danach wird er ohne leeren Kalenderkasten ausgeblendet.","en":"The Advent calendar appears below the subjects from December 1 through December 24. After that, it disappears without leaving an empty panel."}]},{"version":"V 0.160.0 (Betaversion)","date":"","epics":[],"stories":[{"de":"Big Quest verwendet ein eigenes Motto, eigene Leitgedanken und Abzeichennamen. Übernommene Evaluationsüberschriften bleiben erhalten; ältere Evaluations zeigen eine neutrale Überschrift.","en":"Big Quest uses its own motto, guiding principles and badge names. Imported evaluation headings stay as supplied; older evaluations use a neutral heading."}],"bugfixes":[]},{"version":"V 0.152.9 (Betaversion)","date":"","epics":[],"stories":[{"de":"Quest-Karten zeigen ein Kennzeichen: 🧩 Learning goal, 🎯 Focus oder 🌱 New. So sieht das Kind direkt, wo Üben gerade lohnt.","en":"Quest cards show one marker: 🧩 Learning goal, 🎯 Focus or 🌱 New, so children can see where practice helps now."}],"bugfixes":[]},{"version":"V 0.152.8 (Betaversion)","date":"","epics":[],"stories":[{"de":"Big Quest zeigt Evaluations, Learning goals und Einstufungen in den Originalbegriffen der Schule. Lehrkrafttexte bleiben im Wortlaut erhalten.","en":"Big Quest shows Evaluations, Learning goals and ratings in the school’s original terms. Teacher text stays verbatim."}],"bugfixes":[{"de":"Die Hilfe erklärt die Übernahme durch Eltern. Der Sicherungstipp lädt zum Sichern des Lernstands ein.","en":"Help explains how parents add evaluations. The backup tip invites parents to save their child’s progress."}]},{"version":"V 0.152.7 (Betaversion)","date":"","epics":[],"stories":[],"bugfixes":[{"de":"Offline bestätigte Schulbewertungen werden auch nach einem Wechsel des Kontoschlüssels auf weitere berechtigte Geräte übertragen.","en":"School evaluations confirmed offline also reach other authorized devices after an account key change."},{"de":"Beim Update werden zuvor übersprungene Schulbewertungen nachgelesen, ohne doppelte Fassungen anzulegen.","en":"After the update, previously skipped school evaluations are recovered without creating duplicate revisions."}]},{"version":"V 0.152.6 (Betaversion)","date":"","epics":[{"de":"Die möglichen Sterne werden vor jeder Aufgabe angezeigt. Leichte und normale Aufgaben aus schon einmal sicheren Quests bringen bei direkter Wahl keine weiteren Sterne.","en":"Each task shows its possible stars in advance. Easy and normal tasks from quests that were secure before give no further stars when chosen directly."},{"de":"Der vergrößerbare Wissensbaum wächst mit sicheren Quests, Stufe E und erstmals gelösten Neuland-Aufgaben.","en":"The knowledge tree can be enlarged and grows with secure quests, level E and first solved discovery tasks."}],"stories":[{"de":"Neue Blätter, Blüten und Früchte schalten verlässlich eine Geschichte oder einen besonderen Witz frei.","en":"New leaves, flowers and fruit reliably unlock a story or a special joke."},{"de":"Ein Tageswort ergänzt den Kinderbereich; Eltern erhalten eine tägliche Gesprächsfrage. Witze, Pisolala und Tageswort lassen sich freiwillig mit 👍 oder 👎 bewerten.","en":"A daily word joins the child area; parents get a daily conversation question. Jokes, Pisolala and the daily word have optional thumbs-up/down feedback."},{"de":"Beim Update bleiben erreichte Titel, gesammelte Sterne und gewachsene Baumzeichen erhalten.","en":"The update preserves earned titles, collected stars and existing tree growth."}],"bugfixes":[{"de":"Neue Schulbewertungen aktualisieren nach dem Abgleich auch den automatischen Übungsfokus.","en":"New school evaluations also refresh the automatic practice focus after sync."},{"de":"Specific Examples vermeidet auch bei seltenen Auswahlkombinationen doppelte Aufgaben.","en":"Specific Examples avoids duplicate tasks even in rare selection combinations."}]},{"version":"V 0.152.5 (Betaversion)","date":"20.11.2026 12:29","epics":[{"de":"Auf der Testinstanz können Eltern Schulevaluationen erfassen, korrigieren und zurücknehmen.","en":"On the test instance, parents can add, correct and withdraw school evaluations."}],"stories":[{"de":"Die Tagesrunde kann passende Subtraktions- und Rundungsaufgaben aufnehmen. Der Fassungsverlauf zeigt, ob der App-Speicher die Bewertung bestätigt hat.","en":"The daily round can include targeted subtraction and rounding exercises. The revision history shows whether the app storage has confirmed the evaluation."}],"bugfixes":[{"de":"Bestätigte Einstufungen je Kriterium wirken auf Schullücken, automatischen Fokus und Startschwierigkeit.","en":"Confirmed ratings for each criterion affect school gaps, automatic focus and starting difficulty."},{"de":"Nach dem Upgrade werden zuvor übersprungene Schulbewertungen beim Abgleich nachgeholt.","en":"After an upgrade, sync recovers previously skipped school evaluations."},{"de":"Unter „Weiteres Gerät verbinden“ lässt sich der Verbindungslink mit „Link kopieren“ übernehmen.","en":"Under “Connect another device”, the connection link can be copied with “Copy link”."}]},{"version":"V 0.152 (Betaversion)","date":"","epics":[{"de":"Der Admin kann jetzt ein Elternkonto direkt in der App einladen.","en":"The admin can now invite a parent account directly in the app."}],"stories":[{"de":"Unter Administration gibt es dafuer einen eigenen Bereich mit Link, QR-Code und offenen Einladungen.","en":"Under Administration there is now a dedicated area with link, QR code and open invitations."},{"de":"Der Admin legt dabei nur das Elternkonto an; Kind, Lehrkraft und Familienzuordnung bleiben ausserhalb dieses Pfads.","en":"This path creates only the parent account; child, teacher and family assignment stay outside this flow."}],"bugfixes":[{"de":"Bereits vergebene Anmeldenamen werden beim Admin-Einladen direkt abgefangen.","en":"Already-used login names are caught immediately during the admin invitation flow."}]}];
+const APP_RELEASES=[{"version":"V 0.166 (Betaversion)","date":"10.12.2026 13:51","epics":[],"stories":[{"de":"Honig im hellen Modus nutzt warme Info-Hinweise und neutrale Info-Kennzeichen. Die Schulmeldung eines Kindes erscheint in beiden Modi als grüner Erfolgshinweis; Ansehen behält seine bisherige Aktion.","en":"Honig light mode uses warm Info notices and neutral Info badges. A child’s school-topic report appears as a green success notice in both themes; View keeps its existing action."},{"de":"Die Kopfzeile im Elternbereich zeigt Menü, eine SVG-Flagge für die andere Sprache, Hilfe und Abmelden. Kindauswahl, Abgleichzeile und berechtigte Kapitel behalten ihre bisherigen Aktionen.","en":"The grown-ups header keeps Menu, one other-language SVG flag, Help, and Log out visible. Child selection, sync status, and the authorized chapters keep their existing actions."},{"de":"Der helle Modus nutzt die Honig-Farben für Eltern und Kinder. Hinweise mit Namen und die Geltungsbereiche der Einstellungen folgen Styleguide Lieferung 6; die Übersicht behält zwei Fachkacheln pro Zeile.","en":"Light mode uses the Honig colors for parents and children. Named notices and settings scopes follow Styleguide delivery 6; the overview keeps two subject tiles per row."}],"bugfixes":[{"de":"Das Öffnen des Elternbereichs hat eine Zeitgrenze von 15 Sekunden. Kann das Laden nicht abgeschlossen werden, erklärt BQ-3001 das weitere Vorgehen. Erneut versuchen beendet den alten Versuch und startet neu, ohne die aktuelle Einstellungsansicht zu verlieren. Ein erfolgreich geprüfter leerer Lernstand bleibt nicht mehr im Laden hängen.","en":"Opening the grown-ups area has a 15-second deadline. If loading cannot finish, BQ-3001 explains the next step. Try again cancels the old attempt and starts a fresh one without losing your current settings view. A successfully checked empty child record no longer stays loading."},{"de":"Eingabefelder und Kästchen nutzen die freigegebenen gemeinsamen Feldrahmen in beiden Modi. Browser ohne Container Queries erhalten die schmalen gemeinsamen Ansichten; Info-Knöpfe behalten ihre vorhandene quadratische Tippfläche.","en":"Input fields and checkboxes use the approved shared field borders in both themes. Browsers without container queries receive the narrow shared layouts; Info buttons retain their existing square touch target."},{"de":"Eltern sehen übereinstimmende Zahlen und Listen nur für ungelesene Ablehnungen des zuletzt beobachteten Abgleichs. Ein späterer vollständiger erfolgreicher Abgleich desselben Bereichs erledigt dessen Meldung; Ausblenden bleibt eine lokale Lesebestätigung und behebt nichts; der Eintrag bleibt für den Admin gespeichert. Älterer Verlauf und technische Angaben stehen ausschließlich in der berechtigten Admin-Diagnose. Die Sicherheitsprüfung bleibt unverändert.","en":"Parents see matching counts and lists only for unread rejections from the last observed sync. A later complete successful sync of the same area resolves its alert; Hide only hides the alert on this device; the entry remains saved for the admin. Older history and technical details are available only in the authorized Admin diagnosis. Security checks stay unchanged."}]},{"version":"V 0.165.2 (Betaversion)","date":"","epics":[],"stories":[],"bugfixes":[{"de":"Geschlossene Learning goals nennen Ihre Wahl oder die tatsächliche Evaluationsstufe. Die drei Knöpfe „Zu Automatisch wechseln“ verwenden den Hauptknopf; bestehende Quest-Klappzustände, manuelle Gruppen und Übungsregeln bleiben gleich.","en":"Closed Learning goals explain your choice or the actual evaluation grade. The three “Switch to Automatic” return buttons use the primary style; existing quest disclosure state, manual groups and practice rules stay the same."},{"de":"Abgeschlossene Hintergrundprüfungen ersetzen geöffnete Rückfragen nicht mehr unnötig. Wird eine Rückfrage beim Aktualisieren der Ansicht geschlossen, kehrt der Fokus zu ihrem aktuellen Auslöser zurück.","en":"Completed background checks no longer unnecessarily replace open confirmations. If refreshing a view cancels a confirmation, focus returns to its current trigger."},{"de":"Hilfe und die drei Menüziele sind echte Links für das ausgewählte Kind und kennzeichnen die aktuelle Seite. Kompakte Fachpfeile und die innere Aktionszeile der Quest-Details folgen ihren ursprünglichen gemeinsamen Bausteinen.","en":"Help and the three menu destinations use real links for the selected child and identify the current page. Compact subject arrows and the inner quest action row follow their original shared components."},{"de":"Nebenaktionen, Häkchen, Quest-Schalter und die bestehende Kachel Practise Today behalten nach Aktualisierungen ihre gemeinsame Gestaltung. In Quest-Details stehen Herkunft, Übungsstand und Fortschritt in den vorgesehenen Zeilen.","en":"Secondary actions, checkboxes, quest switches and the existing Practise Today tile now retain their shared styles after updates. Quest source and practice rows align their labels, ratings and progress."},{"de":"Die Hilfe gliedert ihre Antworten und die vollständige Zuordnung von Standards zu Quests für Eltern; Lehrkräfte und Admins mit Schulfreigabe finden die Zuordnung weiter unter den Evaluations. Evaluations-Details lassen sich mit der Tastatur aufklappen; ausstehende Evaluations folgen der bewerteten Liste. Beim Prüfen des Textes stehen Senden und Abbrechen nebeneinander.","en":"Help groups its answers and the complete standard-to-quest catalogue for parents; teachers and admins with school access retain the catalogue below evaluations. Evaluation details use keyboard-accessible native disclosures; pending evaluations follow the evaluated list. Review text has adjacent Send and Cancel actions."},{"de":"Die Übersicht zeigt den tatsächlichen Titelfortschritt und die letzten Inhaltsdaumen. Bei kompakten Learning-goal-Zeilen bleibt der ausführliche Verlauf in der bestehenden Fachansicht erreichbar. Familie und Abzeichen nutzen die gemeinsamen Bausteine.","en":"The overview shows actual title progress and recent content choices. Compact Learning-goal rows retain the detailed history in the existing subject view. Family and badge rows use the shared components."}]},{"version":"V 0.165.1 (Betaversion)","date":"","epics":[],"stories":[],"bugfixes":[{"de":"Die Aufgabensteuerung gliedert Fokusthemen, zusätzliche und abgeschlossene Learning goals mit Fach, Herkunft und Aktionen. Moduswechsel nutzen eine zugeordnete Rückfrage. Evaluations haben kompakte Zusammenfassungen und gegliederte Details.","en":"Practice settings now group focus topics, extra Learning goals and completed goals with their subjects, sources and actions. Mode changes use a nearby confirmation. Evaluations use compact summaries and grouped details."},{"de":"Der Lernverlauf unterscheidet erledigte, aktuelle und zukünftige Schritte korrekt. Schulische Ausgangspunkte, Sechseranzeige, Statistik, Hilfethemen, Zusatzinhalte und Kinder-Questlisten verwenden die gemeinsamen Bausteine. Lernregeln und gespeicherte Daten bleiben gleich.","en":"Learning journey steps now distinguish completed, current and future stages correctly. School starting points, the six-answer indicator, statistics, help topics, optional content and child quest lists use the shared design components. Learning rules and saved records stay the same."}]},{"version":"V 0.165 (Betaversion)","date":"","epics":[],"stories":[{"de":"Der Elternbereich hat eine kompakte Kindauswahl, Hilfe und ein Menü mit ausgeschriebenen Sprachen. Die Übersicht zeigt, wer die Aufgaben wählt, und bietet ohne eingetragene Evaluation einen direkten Einstieg.","en":"The grown-ups area has a compact child selector, Help and a menu with language words. The overview shows who chooses the tasks and offers a direct evaluation entry when none has been added."},{"de":"Ein Kind wird auf einer Karte angelegt; der vorgeschlagene Benutzername bleibt änderbar. Erste Schritte, kurze Antworten, Über Big Quest und Informationen zum Exportieren und Löschen haben feste Orte. Vor dem Verlassen von Big Quest oder dem Öffnen unterstützter Teilen-Funktionen erklärt eine Rückfrage direkt am Auslöser, was geschieht.","en":"Add a child on one card with an editable user name suggested from the first name. First steps, quick answers, About Big Quest and export/delete information have clear places. Before leaving Big Quest or opening supported sharing options, a nearby question explains what happens."}],"bugfixes":[]},{"version":"V 0.164 (Betaversion)","date":"","epics":[],"stories":[{"de":"Eltern- und Kinderbereich verwenden jetzt einheitliche Farben, Schriften, Karten und Bedienelemente. Hell und Dunkel folgen dem Gerät, auch beim Wechsel in der geöffneten Ansicht.","en":"The grown-ups and children’s areas now use consistent colors, fonts, cards and controls. Light and dark appearance follow the device, including changes while Big Quest is open."}],"bugfixes":[{"de":"Bedienelemente und eigenständige Links haben mindestens 44 × 44 Pixel große Tippflächen; Links im Fließtext behalten den normalen Zeilenabstand. Geschlossene Hilfekarten bleiben kompakt. Texte, Lernregeln und Navigation bleiben wie in 0.163; Elternmenü und Seitenaufbau folgen in einem getrennten Schritt.","en":"Controls and standalone links have at least 44 × 44 pixel targets; links within prose keep the normal line spacing. Closed help cards remain compact. Existing text, learning rules and navigation stay as in 0.163; the parent menu and page structure are a separate next step."}]},{"version":"V 0.163 (Betaversion)","date":"","epics":[],"stories":[{"de":"Die Einstellungen sind nach Kind und Familie gegliedert. Fünf Extras lassen sich ausschalten. Familien können die erste Anmeldung eines neuen Kindes auf diesem Gerät öffnen; das Elternteil wird abgemeldet, ein Geschwisterkind bleibt verfügbar.","en":"Settings are grouped by child and family. Five optional extras can be turned off. Families can start a new child’s first login on this device after logging the parent out; an existing sibling remains available."},{"de":"Geburtstage verwenden nur Tag und Monat. Eltern können Profilfelder einzeln leeren, auch das Emoji. Beim Öffnen des Elternbereichs erhält ein aktueller alter Geburtstag mit Jahr einen neuen Eintrag ohne Jahr. Historische signierte Einträge bleiben bis zum Speicherwechsel unverändert.","en":"Birthdays use only day and month. Parents can clear individual profile fields, including the emoji. On parent entry, a current historical birthday with a year gets a new yearless entry. Historical signed records remain unchanged until the storage migration."},{"de":"Sicherungen lassen sich im Ereignisbau zurückspielen und einmal rückgängig machen, einschließlich Ersetzen der Aufnahmen und Wiederherstellen der vorherigen Auswahl nach einem Neustart. Ungültige Aufnahmen und fehlgeschlagene Schreibvorgänge melden einen Fehler statt einen falschen Erfolg. Erreichte Titel, Sterne, höhere Abzeichenstände und der Wissensbaum bleiben; ein Erstbonus wird nicht erneut vergeben. BQ-5001, BQ-5002 und BQ-5003 erklären unpassende Sicherungsdateien.","en":"Backups restore in the event build and can be undone once, including replacing recordings and restoring their previous set after a reload. Invalid audio and failed writes are reported without claiming skipped recordings were saved. Earned titles, stars, badge maxima and knowledge-tree growth stay; discovery bonuses are not awarded twice. BQ-5001, BQ-5002 and BQ-5003 explain unsuitable backup files."}],"bugfixes":[{"de":"Gewählte Inhaltsdaumen sind hervorgehoben und zeigen kurz Thanks! Wiederholtes Tippen schreibt keinen weiteren Daumen. Kalenderdateien verweisen auf die laufende Big-Quest-Adresse. Einladungen verwenden neutrale Texte und Benutzername.","en":"Selected content thumbs are highlighted and briefly say Thanks! Repeated taps do not write another vote. Calendar files point to the running Big Quest address. Invitations use neutral wording and User name."},{"de":"Quest-Freigaben verwenden Schalter und die Anzahl freier Quests. Der Ladefortschritt folgt der gespeicherten Sprache, beim Sprachwechsel bleibt die Lesestelle erhalten und der aktive Fokusmodus ist sichtbar. Fachnamen entsprechen dem Kinderbereich; der Elternbereich beginnt mit seiner eigenen Kopfzeile. Die Lehrkraft-Ansicht zeigt den Lesezugriff mit Enddatum; die Rollenprüfung bleibt als eigener Sicherheitsauftrag offen. Das Finden neuer entfernter moderner Konten und die Zustellung bleiben eine bestehende Produktgrenze.","en":"Quest access uses toggles and available-quest counts. Loading progress follows the saved language, language changes retain the reading position, and the active focus mode is visible. Subject names match the child’s app, and the grown-ups area starts with its own header. Teacher views show read-only access and its end date; role verification remains open as a separate security task. Fresh remote modern-account discovery and delivery remain an existing product limitation."}]},{"version":"V 0.162.1 (Betaversion)","date":"","epics":[],"stories":[{"de":"Jedes verfügbare Adventstürchen zeigt nach jeder Antwort eine bebilderte Folge von Nussknacker und Mausekönig. Beim erneuten Öffnen lässt sie sich direkt in der Lesesprache des Kindes lesen. Alle 24 mitgelieferten Bilder sind auch offline enthalten.","en":"Each available Advent door now reveals one illustrated episode of The Nutcracker and the Mouse King after either answer. Read it again directly in the child’s reading language. All 24 supplied illustrations are included for offline reading."}],"bugfixes":[]},{"version":"V 0.162 (Betaversion)","date":"","epics":[],"stories":[{"de":"Evaluations & Aufgabensteuerung bündelt Evaluations, Fokus, Learning goals, Quest-Freigaben und Übungsblätter. Wechsel zwischen Automatisch und Manuell fragen nach. Ohne Evaluation folgt der Fokus dem Übungsstand oder dem ganzen Startpaket.","en":"Evaluations & Practice Settings brings evaluations, focus, Learning goals, quest access and practice sheets together. Automatic and Manual changes ask first. Without an evaluation, focus follows your child’s practice progress or the full starter set."},{"de":"Vor dem Senden einer Evaluation an Claude (Anthropic, USA) ersetzt Big Quest die Namen der Familienkinder auf diesem Gerät. Eltern prüfen den bearbeitbaren Text und erlauben den Versand für genau diese Evaluation. Dafür ist die aktualisierte iPad-Hülle erforderlich; manuelle Eingabe bleibt verfügbar.","en":"Before sending an evaluation to Claude (Anthropic, USA), Big Quest replaces family children’s names on this device. Parents review the editable text and give permission for that one evaluation. The updated iPad shell is required; manual entry stays available."},{"de":"Kinder melden eine gesperrte Coming-up-Quest mit „We did this at school!“. Eltern erhalten die Meldung und können freigeben oder „Nicht jetzt“ wählen. Die Elternanmeldung wartet auf die Daten aller Kinder, mit Ladefortschritt, Wartehinweis und Hilfe bei Problemen.","en":"Children can report a locked Coming up quest with “We did this at school!” Parents receive the request and can turn on the quest or choose Not now. Parent login waits for all children’s data, with loading progress, a pending notice and recovery help if needed."}],"bugfixes":[]},{"version":"V 0.161.2 (Betaversion)","date":"","epics":[],"stories":[{"de":"Der Adventskalender zeigt 24 Weihnachtspäckchen mit festlichen Bildern und dem Nikolaus am 6. Dezember. Türnummern und Haken geöffneter Türchen bleiben sichtbar. Vertraute Fragen und Witze begleiten jedes verfügbare Türchen.","en":"The Advent calendar has 24 Christmas gift doors with festive illustrations and Saint Nicholas on December 6. Door numbers and opened checkmarks stay visible. Familiar questions and jokes accompany each available door."}],"bugfixes":[]},{"version":"V 0.161.1 (Betaversion)","date":"","epics":[],"stories":[],"bugfixes":[{"de":"Der Elternbereich behält Lesepositionen und offene Abschnitte beim Zurückkehren und beim Sprachwechsel. Quest-Karten und Hilfeabschnitte starten geschlossen, mit einheitlichen Aufklapppfeilen und klaren Themenlinks. Big-Quest-Kopf und Motto erscheinen auch im Erwachsenenbereich.","en":"The grown-ups area keeps reading positions and open sections when navigating back or changing language. Quest cards and help sections start closed, with consistent disclosure arrows and clear topic links. The Big Quest heading and motto are also shown for grown-ups."},{"de":"BQ-1001 bietet einen Wiederholungsversuch nur am aktuellen, berechtigten Fehlerhinweis. BQ-3002 erklärt gespeicherte Abgleichzurückweisungen mit gespeichertem Grund und Zeitpunkt, ehrlichem Status und manuellem Adminweg. Ablehnungsverlauf und Sicherheitsprüfungen bleiben erhalten.","en":"BQ-1001 offers a retry only at the current, authorized error notice. BQ-3002 explains saved sync rejections with their recorded reason and time, an honest status, and a manual admin route. Existing rejection records and security checks stay in place."}]},{"version":"V 0.161.0 (Betaversion)","date":"","epics":[],"stories":[{"de":"Die Elternübersicht führt direkt zu einzelnen Quests. Fachseiten zeigen Assessment, Lernverlauf und festgehaltene Erfolge; Aufgaben lassen sich ohne gespeicherte Antworten ansehen. Die Hilfe bietet erste Schritte, kurze Antworten und Meldungen mit Lösungen; die bisherigen Übungssteuerungen bleiben im Übergang erreichbar.","en":"The grown-ups overview now links directly to individual quests. Subject pages show assessments, learning journeys and retained achievements, with task previews that do not save answers. Help has first steps, quick answers and messages with solutions; existing practice controls remain available during the transition."}],"bugfixes":[{"de":"Der Adventskalender erscheint vom 1. bis 24. Dezember unter den Fächern. Danach wird er ohne leeren Kalenderkasten ausgeblendet.","en":"The Advent calendar appears below the subjects from December 1 through December 24. After that, it disappears without leaving an empty panel."}]},{"version":"V 0.160.0 (Betaversion)","date":"","epics":[],"stories":[{"de":"Big Quest verwendet ein eigenes Motto, eigene Leitgedanken und Abzeichennamen. Übernommene Evaluationsüberschriften bleiben erhalten; ältere Evaluations zeigen eine neutrale Überschrift.","en":"Big Quest uses its own motto, guiding principles and badge names. Imported evaluation headings stay as supplied; older evaluations use a neutral heading."}],"bugfixes":[]},{"version":"V 0.152.9 (Betaversion)","date":"","epics":[],"stories":[{"de":"Quest-Karten zeigen ein Kennzeichen: 🧩 Learning goal, 🎯 Focus oder 🌱 New. So sieht das Kind direkt, wo Üben gerade lohnt.","en":"Quest cards show one marker: 🧩 Learning goal, 🎯 Focus or 🌱 New, so children can see where practice helps now."}],"bugfixes":[]},{"version":"V 0.152.8 (Betaversion)","date":"","epics":[],"stories":[{"de":"Big Quest zeigt Evaluations, Learning goals und Einstufungen in den Originalbegriffen der Schule. Lehrkrafttexte bleiben im Wortlaut erhalten.","en":"Big Quest shows Evaluations, Learning goals and ratings in the school’s original terms. Teacher text stays verbatim."}],"bugfixes":[{"de":"Die Hilfe erklärt die Übernahme durch Eltern. Der Sicherungstipp lädt zum Sichern des Lernstands ein.","en":"Help explains how parents add evaluations. The backup tip invites parents to save their child’s progress."}]},{"version":"V 0.152.7 (Betaversion)","date":"","epics":[],"stories":[],"bugfixes":[{"de":"Offline bestätigte Schulbewertungen werden auch nach einem Wechsel des Kontoschlüssels auf weitere berechtigte Geräte übertragen.","en":"School evaluations confirmed offline also reach other authorized devices after an account key change."},{"de":"Beim Update werden zuvor übersprungene Schulbewertungen nachgelesen, ohne doppelte Fassungen anzulegen.","en":"After the update, previously skipped school evaluations are recovered without creating duplicate revisions."}]},{"version":"V 0.152.6 (Betaversion)","date":"","epics":[{"de":"Die möglichen Sterne werden vor jeder Aufgabe angezeigt. Leichte und normale Aufgaben aus schon einmal sicheren Quests bringen bei direkter Wahl keine weiteren Sterne.","en":"Each task shows its possible stars in advance. Easy and normal tasks from quests that were secure before give no further stars when chosen directly."},{"de":"Der vergrößerbare Wissensbaum wächst mit sicheren Quests, Stufe E und erstmals gelösten Neuland-Aufgaben.","en":"The knowledge tree can be enlarged and grows with secure quests, level E and first solved discovery tasks."}],"stories":[{"de":"Neue Blätter, Blüten und Früchte schalten verlässlich eine Geschichte oder einen besonderen Witz frei.","en":"New leaves, flowers and fruit reliably unlock a story or a special joke."},{"de":"Ein Tageswort ergänzt den Kinderbereich; Eltern erhalten eine tägliche Gesprächsfrage. Witze, Pisolala und Tageswort lassen sich freiwillig mit 👍 oder 👎 bewerten.","en":"A daily word joins the child area; parents get a daily conversation question. Jokes, Pisolala and the daily word have optional thumbs-up/down feedback."},{"de":"Beim Update bleiben erreichte Titel, gesammelte Sterne und gewachsene Baumzeichen erhalten.","en":"The update preserves earned titles, collected stars and existing tree growth."}],"bugfixes":[{"de":"Neue Schulbewertungen aktualisieren nach dem Abgleich auch den automatischen Übungsfokus.","en":"New school evaluations also refresh the automatic practice focus after sync."},{"de":"Specific Examples vermeidet auch bei seltenen Auswahlkombinationen doppelte Aufgaben.","en":"Specific Examples avoids duplicate tasks even in rare selection combinations."}]},{"version":"V 0.152.5 (Betaversion)","date":"20.11.2026 12:29","epics":[{"de":"Auf der Testinstanz können Eltern Schulevaluationen erfassen, korrigieren und zurücknehmen.","en":"On the test instance, parents can add, correct and withdraw school evaluations."}],"stories":[{"de":"Die Tagesrunde kann passende Subtraktions- und Rundungsaufgaben aufnehmen. Der Fassungsverlauf zeigt, ob der App-Speicher die Bewertung bestätigt hat.","en":"The daily round can include targeted subtraction and rounding exercises. The revision history shows whether the app storage has confirmed the evaluation."}],"bugfixes":[{"de":"Bestätigte Einstufungen je Kriterium wirken auf Schullücken, automatischen Fokus und Startschwierigkeit.","en":"Confirmed ratings for each criterion affect school gaps, automatic focus and starting difficulty."},{"de":"Nach dem Upgrade werden zuvor übersprungene Schulbewertungen beim Abgleich nachgeholt.","en":"After an upgrade, sync recovers previously skipped school evaluations."},{"de":"Unter „Weiteres Gerät verbinden“ lässt sich der Verbindungslink mit „Link kopieren“ übernehmen.","en":"Under “Connect another device”, the connection link can be copied with “Copy link”."}]},{"version":"V 0.152 (Betaversion)","date":"","epics":[{"de":"Der Admin kann jetzt ein Elternkonto direkt in der App einladen.","en":"The admin can now invite a parent account directly in the app."}],"stories":[{"de":"Unter Administration gibt es dafuer einen eigenen Bereich mit Link, QR-Code und offenen Einladungen.","en":"Under Administration there is now a dedicated area with link, QR code and open invitations."},{"de":"Der Admin legt dabei nur das Elternkonto an; Kind, Lehrkraft und Familienzuordnung bleiben ausserhalb dieses Pfads.","en":"This path creates only the parent account; child, teacher and family assignment stay outside this flow."}],"bugfixes":[{"de":"Bereits vergebene Anmeldenamen werden beim Admin-Einladen direkt abgefangen.","en":"Already-used login names are caught immediately during the admin invitation flow."}]}];
 /* Set by the build from werkzeug/konten.json (S3 login); null = no accounts, app runs without login. */
 /* Accounts v2 (S11 Stufe 1): normAccounts and the rules who sees which child are in module src/module/rechte.mjs. */
 /* Stage 3b, task "Anmeldung im Testbau": the storage of the accounts (module konto). Set only for the test build -
@@ -20575,7 +20764,7 @@ const TICK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4
    stay shared. */
 var parentPreview=null;
 const previewCopy = value => parentPreview && value!==undefined ? JSON.parse(JSON.stringify(value)) : value;
-const GLOBAL_KEYS=/^(abgleich|abgleichVerworfen|geraetEntfernen|gh|session|sessionPrev|adultSession|adultUnlock|pw_.+|parentPin|muted|parentLang|migr|kidsHere|lastSeen|conceptSeen|glance|evDevice|personEvents|kontoListe|pendingAdmission)$/;
+const GLOBAL_KEYS=/^(abgleich|abgleichBeobachtung|abgleichVerworfen|geraetEntfernen|gh|session|sessionPrev|adultSession|adultUnlock|pw_.+|parentPin|muted|parentLang|migr|kidsHere|lastSeen|conceptSeen|glance|evDevice|personEvents|kontoListe|pendingAdmission)$/;
 let ID_STORAGE=false;
 /* account for a stored reference {id} or {user} (id first: user names may change, IDs never do) */
 function accByRef(r){
@@ -23323,7 +23512,7 @@ function schoolYearLine(){
   if(v.year && v.year<now){
     const next=Math.min(+v.grade+1, GRADES[GRADES.length-1]);
     const yes=next>+v.grade?`<button type="button" class="bq-button btn small" data-pyear="${next}">${de?`Ja, Jahrgangsstufe ${next}`:`Yes, grade ${next}`}</button> `:'';
-    return `<p class="phow pyear-note">📅 ${de?`Neues Schuljahr ${now}:`:`New school year ${now}:`} ${next>+v.grade?(de?`Ist Ihr Kind jetzt in Jahrgangsstufe ${next}?`:`Is your child in grade ${next} now?`):(de?`Bleibt Ihr Kind in Jahrgangsstufe ${v.grade}?`:`Does your child stay in grade ${v.grade}?`)} ${yes}<button type="button" class="bq-button btn small" data-pyear="${v.grade}">${next>+v.grade?(de?`Nein, bleibt ${v.grade}`:`No, stays in ${v.grade}`):(de?'Ja':'Yes')}</button></p>`;
+    return `<p class="phow pyear-note">📅 ${de?`Neues Schuljahr ${now}:`:`New school year ${now}:`} ${next>+v.grade?(de?`Ist ${esc(playerName()||viewedKid()||'')} jetzt in Jahrgangsstufe ${next}?`:`Is ${esc(playerName()||viewedKid()||'')} in grade ${next} now?`):(de?`Bleibt ${esc(playerName()||viewedKid()||'')} in Jahrgangsstufe ${v.grade}?`:`Is ${esc(playerName()||viewedKid()||'')} staying in grade ${v.grade}?`)} ${yes}<button type="button" class="bq-button btn small" data-pyear="${v.grade}">${next>+v.grade?(de?`Nein, bleibt ${v.grade}`:`No, stays in ${v.grade}`):(de?'Ja':'Yes')}</button></p>`;
   }
   const done=schoolYearDone; schoolYearDone='';
   const note=gradeNoteText(v, de);
@@ -23859,7 +24048,7 @@ function glanceHTML(){
   if(ideas.length) rows.push(`💡 <b>${de?'Idee für zu Hause':'Idea for home'}:</b> ${esc(ideas[base.idea%ideas.length])}`);
   if(!rows.length) return '';
   const subj=qs.length ? SUBJECTS.find(s=>questsIn(s).includes(qs[0])) : null;
-  return `<div class="bq-card pcard pglance" id="pGlance"><div class="pglance-head bq-row"><h2 class="bq-title-large">${de?'Auf einen Blick':'At a glance'} · ${esc(nm)}</h2><small>${de?'Ihr letzter Besuch':'Your last visit'}: ${base.at?new Date(base.at+'T12:00:00').toLocaleDateString(de?'de-DE':'en-US',{weekday:'short',day:'2-digit',month:'2-digit',year:'numeric'}):(de?'erster Besuch':'first visit')}</small></div>${rows.map(r=>`<p>${r}</p>`).join('')}</div>`;
+  return `<div class="bq-card pcard pglance" id="pGlance"><div class="pglance-head bq-row"><h2 class="bq-title-large">${de?'Auf einen Blick':'At a glance'} · ${esc(nm)}</h2><small>${de?'Ihr letzter Besuch':'Your last visit'}: ${base.at?new Date(base.at+'T12:00:00').toLocaleDateString(de?'de-DE':'en-US',{weekday:'short',day:'2-digit',month:'2-digit',year:'numeric'}):(de?'erster Besuch':'first visit')}</small></div>${rows.map(r=>{const split=r.indexOf(' ');return `<p class="bq-icon-line"><span aria-hidden="true">${r.slice(0,split)}</span><span>${r.slice(split+1)}</span></p>`;}).join('')}</div>`;
 }
 function parentQuestLink(k){const s=SUBJECTS.find(s=>s.items.includes(k));return s?`<a class="pquest-link" href="#eltern/fach/${s.key}/${k}" data-pquest-subject="${s.key}" data-pquest="${k}">${esc(WORLDS[k].name)} ›</a>`:esc(WORLDS[k]?.name||k);}
 function parentCounts(s){return parentQuestCounts(s.items.filter(k=>WORLDS[k]&&!isArchived(WORLDS[k])),k=>!isLocked(k));}
@@ -24291,7 +24480,7 @@ function settingsViewHTML(secHTML){
   if(focused){const entry=secs.find(x=>x[0]===focus);if(!entry)return `<p>${de?'Diese Ansicht ist hier nicht verfügbar.':'This view is not available here.'}</p>`;const title=focus==='settings'?(de?'Profil und Schule':'Profile and school'):entry[1],body=entry[2].replace(/^<h2>[^<]*<\/h2>/,'');return `<div class="bq-flow-nav"><a class="bq-button bq-button--secondary bq-back" href="#eltern/einstellungen" id="pSetBack" data-settings-back>${de?'‹ Einstellungen':'‹ Settings'}</a></div><h1 class="psubjtitle">${title}</h1>${focus==='backup'&&!viewedKid()?'':`<p class="small">${focus==='family'?(de?'gilt für alle Kinder und Geräte · nur mit Konto':'applies to all children and devices · account required'):(de?'Einstellungen für ':'Settings for ')+esc(playerName()||viewedKid()||'')}</p>`}${focus==='backup'&&!canBackup()?'':`<section class="bq-card"><details class="psec bq-disclosure--flush" data-psec="${focus}" data-focused-setting="${focus}" open><summary hidden>${title}</summary><div class="psec-body">${body}</div></details></section>`}${focus==='backup'?backupDataHTML():''}`;}
   const child=secs.filter(x=>['settings','extras','reminder','backup','grants'].includes(x[0])),family=secs.filter(x=>['family','devices'].includes(x[0]));
   return `<div class="bq-flow-nav"><a class="bq-button bq-button--secondary bq-back" href="#eltern" id="pSetBack">${de?'← Zurück':'← Back'}</a></div><h1 class="psubjtitle">⚙️ ${de?'Einstellungen':'Settings'}</h1>`
-    +(child.length?`<section class="bq-card pcard">${!accountsOn()||viewedKid()?`<details class="bq-disclosure bq-disclosure--flush bq-disclosure--major" id="pSettingsChildGroup" open><summary><span class="bq-major-title">${de?'Einstellungen für':'Settings for'} ${esc(playerName()||viewedKid()||(de?'Ihr Kind':'your child'))}</span><span class="bq-muted">${de?'gilt nur für dieses Kind':'applies only to this child'}</span></summary><div class="bq-disclosure__body">${secHTML(child)}</div></details>`:secHTML(child)}</section>`:'')
+    +(child.length?`<section class="bq-card pcard">${!accountsOn()||viewedKid()?`<details class="bq-disclosure bq-disclosure--flush bq-disclosure--major" id="pSettingsChildGroup" open><summary><span class="bq-major-title">${de?'Einstellungen für':'Settings for'} ${esc(playerName()||viewedKid()||(de?'Ihr Kind':'your child'))}</span></summary><div class="bq-disclosure__body">${secHTML(child)}</div></details>`:secHTML(child)}</section>`:'')
     +(family.length?`<section class="bq-card pcard"><details class="bq-disclosure bq-disclosure--flush bq-disclosure--major" id="pSettingsFamilyGroup" open><summary><span class="bq-major-title">${de?'Einstellungen für die Familie':'Family settings'}</span><span class="bq-muted">${de?'gilt für alle Kinder und Geräte':'applies to all children and devices'}</span></summary><div class="bq-disclosure__body">${secHTML(family)}</div></details></section>`:'');
 }
 /* Routes (concept 5.7): #eltern, #eltern/einstellungen[/<section>], #eltern/hilfe. Browser back leaves ⚙ and ?. */
@@ -24501,23 +24690,37 @@ function syncDiagnosticAreas(){
   }
   return allowed;
 }
-function scopedRejectionCount(){
-  const areas=syncDiagnosticAreas();
-  return anmVerworfen({getItem:key=>{if(key!=='bqt_abgleichVerworfen')return localStorage.getItem(key);try{const v=JSON.parse(localStorage.getItem(key)||'[]');return JSON.stringify(Array.isArray(v)?v.filter(x=>x&&areas.has(x.bereich)):[]);}catch(e){return '[]';}}});
+function scopedSyncRejections(){
+  return unreadSyncRejections(localStorage,kontoIch()?.kennung,currentSyncRejections(localStorage,syncDiagnosticAreas()));
 }
-// Permanent help codes: loading (BQ-3001) and rejected sync entries (BQ-3002).
+function scopedRejectionCount(){return scopedSyncRejections().length;}
+function bindSyncRejectionAck(issue){
+  const actor=KONTO_UI&&parentAccess?kontoIch()?.kennung:null,epoch=parentEpoch,shown=scopedSyncRejections();
+  issue?.querySelector('[data-sync-ack]')?.addEventListener('click',()=>{
+    if(!actor||!parentAccess||parentEpoch!==epoch||kontoIch()?.kennung!==actor)return;
+    const areas=syncDiagnosticAreas();
+    if(acknowledgeSyncRejections(localStorage,actor,shown.filter(v=>areas.has(v.bereich)))){
+      kontoZeileAuffrischen();$('#aboutBody [data-issue="BQ-3002"] > summary')?.focus({preventScroll:true});
+    }
+  });
+}
+// Current parent rows and their header count use exactly the same unread report.
+// Retained history and technical fields are rendered only for an admitted admin.
 function syncRejectionsHTML(){
-  const de=PL()==='de',list=KONTO_UI&&parentAccess?syncRejectionDetails(localStorage,syncDiagnosticAreas()):[];
-  const explanation=!list.length?(de?'Dieser Hinweis erklärt Abgleicheinträge, die Big Quest nicht übernimmt. Für die Bereiche, auf die Sie aktuell Zugriff haben, sind keine Ablehnungseinträge vorhanden.':'This message explains sync entries that Big Quest does not accept. No rejection entries are available for the areas you can currently access.'):(de?'Big Quest hat einen oder mehrere Abgleicheinträge zurückgewiesen. Die gespeicherten Einträge sind ein Verlauf, kein Zähler nur des letzten Abgleichs.':'Big Quest rejected one or more sync entries. The saved entries are a history, not a count only of the last sync.');
-  const effect=de?'Zurückgewiesene Einträge wurden nicht in den Lernstand übernommen. Aus dem Ablehnungsprotokoll allein lässt sich nicht erkennen, ob der betreffende Inhalt später erfolgreich angekommen ist. Der übrige vorhandene Lernstand bleibt erhalten.':'Rejected entries were not added to the learning record. The rejection history alone does not show whether the same content arrived successfully later. The other existing learning records stay.';
-  const action=de?'Prüfen Sie Grund und Zeitpunkt unten. Bitten Sie den Admin, den vorhandenen Ablehnungseintrag und die Zugangs- und Gerätezuordnung zu prüfen. Nennen Sie BQ-3002, Zeitpunkt und Grund. Schicken Sie keine Zugangscodes, Schlüssel oder Inhalte Ihres Kindes. Eine erneute Übernahme lässt sich aus dieser Meldung nicht sicher auslösen.':'Check the reason and time below. Ask the admin to inspect the existing rejection record and the access and device assignment. Include BQ-3002, the time, and the reason. Do not send access codes, keys, or your child’s content. This message cannot safely trigger another attempt to accept the entry.';
+  const de=PL()==='de',areas=syncDiagnosticAreas(),current=scopedSyncRejections(),list=syncRejectionDetails(localStorage,areas,current);
+  const admin=KONTO_UI&&parentAccess&&adultUser?.admin&&kontoIch()?.art==='admin';
+  const history=admin?syncRejectionDetails(localStorage,areas):[];
+  const explanation=list.length?(de?'Beim zuletzt beobachteten Abgleich wurden Einträge nicht übernommen.':'Entries were not accepted during the last observed sync.'):(de?'Beim zuletzt beobachteten Abgleich liegen für Ihre zugänglichen Bereiche keine ungelesenen Ablehnungen vor.':'There are no unread rejections from the last observed sync for the areas you can access.');
+  const effect=de?'Der übrige Lernstand bleibt erhalten. Ein späterer vollständiger, erfolgreicher Abgleich desselben Bereichs erledigt die dortige Ablehnung.':'The other learning records stay. A later complete, successful sync of the same area resolves its rejection.';
+  const action=de?'Prüfen Sie die aktuelle Meldung. Bei Bedarf bitten Sie den Admin um Hilfe. Mit „Ausblenden“ verschwindet die Meldung aus der Kopfzeile. Behoben ist damit nichts; der Eintrag bleibt für den Admin gespeichert.':'Check the current message. Ask the admin for help if needed. With “Hide”, the message disappears from the header. This does not fix anything; the entry remains saved for the admin.';
   const labels=de?['Was ist passiert?','Was bedeutet das für Ihr Kind?','Was Sie tun können']:['What happened?','What does this mean for your child?','What you can do'];
-  return `<details class="pissue" data-issue="BQ-3002"><summary>${issueSummary('BQ-3002',de?'Abgleicheinträge nicht übernommen':'Sync entries not accepted')}</summary>${[explanation,effect,action].map((t,i)=>`<h4>${labels[i]}</h4><p>${t}</p>`).join('')}`
-    +(!list.length?`<p>${de?'Für Ihre aktuell zugänglichen Bereiche sind keine Ablehnungseinträge vorhanden.':'No rejection entries are available for the areas you can currently access.'}</p>`:list.map((v,i)=>{
-      const current=kontoStatus.rejectionSince&&v.at&&Date.parse(v.at)>=kontoStatus.rejectionSince;
-      const status=current?(de?'Beim letzten beobachteten Abgleich zurückgewiesen. Ob inzwischen behoben, ist unbekannt.':'Rejected during the last observed sync. Whether it has since been resolved is unknown.'):(de?'Gespeicherter Verlauf. Ob noch offen oder bereits behoben, ist unbekannt.':'Saved history. Whether it is still open or already resolved is unknown.');
-      return `<article class="pdiag"><h4>${de?'Eintrag':'Entry'} ${list.length-i}</h4><p>${v.at?esc(new Date(v.at).toLocaleString(de?'de-DE':'en-US')):(de?'Zeitpunkt nicht gespeichert.':'Time not recorded.')} · ${status}</p><p><b>${de?'Grund':'Reason'}:</b> ${esc(v.explanation[de?1:0])}</p><p>${esc(v.action[de?1:0])}</p><p>${de?'Auswirkung: Dieser Eintrag wurde bei diesem Versuch nicht übernommen.':'Effect: this entry was not accepted in that attempt.'}</p><details><summary>${de?'Technische Diagnose für den Admin':'Technical diagnosis for the admin'}</summary><dl><dt>${de?'Grundkennung':'Reason code'}</dt><dd>${esc(v.reason)}</dd><dt>UTC</dt><dd>${esc(v.at||'—')}</dd>${v.area?`<dt>${de?'Bereich':'Area'}</dt><dd>${esc(v.area)}</dd>`:''}${v.type?`<dt>${de?'Eintragstyp':'Entry type'}</dt><dd>${esc(v.type)}</dd>`:''}${v.id?`<dt>ID</dt><dd>${esc(v.id)}</dd>`:''}</dl></details></article>`;
-    }).join(''))+`</details>`;
+  const rows=(entries,historical=false)=>entries.map((v,i)=>{
+    const original=historical?scopedHistory[i]:null,resolved=original&&syncRejectionResolved(localStorage,original);
+    const status=historical?(resolved?(de?'Derselbe Bereich wurde danach vollständig erfolgreich abgeglichen.':'The same area was completely synced successfully afterwards.'):(de?'Gespeicherter Verlauf. Ob noch offen oder bereits behoben, ist unbekannt.':'Saved history. Whether it is still open or already resolved is unknown.')):(de?'Beim zuletzt beobachteten Abgleich zurückgewiesen.':'Rejected during the last observed sync.');
+    return `<article class="pdiag"${historical?' data-sync-historical':' data-sync-current'}><h4>${de?'Eintrag':'Entry'} ${entries.length-i}</h4><p>${v.at?esc(new Date(v.at).toLocaleString(de?'de-DE':'en-US')):(de?'Zeitpunkt nicht gespeichert.':'Time not recorded.')} · ${status}</p><p><b>${de?'Grund':'Reason'}:</b> ${esc(v.explanation[de?1:0])}</p>${admin?`<details><summary>${de?'Technische Diagnose für den Admin':'Technical diagnosis for the admin'}</summary><dl><dt>${de?'Grundkennung':'Reason code'}</dt><dd>${esc(v.reason)}</dd><dt>UTC</dt><dd>${esc(v.at||'—')}</dd>${v.area?`<dt>${de?'Bereich':'Area'}</dt><dd>${esc(v.area)}</dd>`:''}${v.type?`<dt>${de?'Eintragstyp':'Entry type'}</dt><dd>${esc(v.type)}</dd>`:''}${v.id?`<dt>ID</dt><dd>${esc(v.id)}</dd>`:''}</dl></details>`:''}</article>`;
+  }).join('');
+  let scopedHistory=[];if(admin)try{const stored=JSON.parse(localStorage.getItem('bqt_abgleichVerworfen')||'[]');if(Array.isArray(stored))scopedHistory=stored.filter(v=>v&&typeof v==='object'&&areas.has(v.bereich)).slice().reverse();}catch(e){}
+  return `<details class="pissue" data-issue="BQ-3002"><summary>${issueSummary('BQ-3002',de?'Abgleicheinträge nicht übernommen':'Sync entries not accepted')}</summary>${[explanation,effect,action].map((t,i)=>`<h4>${labels[i]}</h4><p>${t}</p>`).join('')}${list.length?`<div class="bq-actions"><button type="button" class="bq-button bq-button--secondary bq-button--small" data-sync-ack>${de?'Ausblenden':'Hide'}</button></div>`:''}${rows(list)}${admin?`<details data-sync-history><summary>${de?'Gespeicherter Verlauf · Admin':'Saved history · Admin'}</summary>${rows(history,true)}</details>`:''}</details>`;
 }
 function issueSummary(code,title){return `<span class="bq-badge bq-badge--focus-neutral">${esc(code)}</span> <span>${esc(title)}</span>`;}
 function parentHelpBody(){
@@ -24622,7 +24825,7 @@ function renderSheets(){
   else if(state.pview==='practice')html+=practiceSettingsHTML();
   else if(state.pview==='evaluations')html+=evaluationsViewHTML();
   else {
-    if(missingContent)html+=`<p class="phow" role="status" id="pRouteNoContent">${de?'Der Lernstand dieses Kindes ist auf diesem Gerät nicht verfügbar. Sie können Meldungen und Lösungen prüfen.':'This child’s learning record is not available on this device. You can check Messages and solutions.'}</p>`+parentTopic('#eltern/hilfe/BQ-3002',de?'Meldungen und Lösungen':'Messages and solutions','', 'data-help-go="diagnosis"');
+    if(missingContent)html+=`<p class="phow" role="status" id="pRouteNoContent">${de?`Der Lernstand von ${esc(grantKidLabel(routeChild.user)||kidChipLabel(routeChild.user))} ist auf diesem Gerät nicht verfügbar.`:`${esc(grantKidLabel(routeChild.user)||kidChipLabel(routeChild.user))}’s learning record is not available on this device.`} <span><a class="bq-inline-link" href="#eltern/hilfe/BQ-3002" data-help-go="diagnosis">${de?'Meldungen und Lösungen ›':'Messages and solutions ›'}</a></span></p>`;
     else html+=state.psubj ? parentSubjectHTML(state.psubj) : parentHomeHTML();
     // the chapters only on the overview, not again inside a subject (Peter, 01.11.)
     const onOverview=!state.psubj || (accountsOn() && !viewedKid());
@@ -24637,7 +24840,7 @@ function renderSheets(){
     if(onOverview) html+=secHTML(secs);
   }
   body.innerHTML=html;const loading=parentLoadingHTML();if(loading){const header=body.querySelector('.bq-parent-head');if(header)header.insertAdjacentHTML('afterend',loading);else body.insertAdjacentHTML('afterbegin',loading);}bqPresent(body);qualifyParentLinks(body);
-  body.querySelector('[data-parent-load-retry]')?.addEventListener('click',()=>parentLoading?.start());
+  parentLoadingAuffrischen();
   if(!parentEntry){if(!parentRoute())history.replaceState(null,'','#eltern');startParentEntry();}
   if(previousReading)restoreReading(body,window,previousReading);
   parentRendered=parentContext();if(parentEntry){parentEntry.context=parentRendered;parentEntry.ready=!state.routeKidUnavailable;}
@@ -24660,7 +24863,9 @@ function renderSheets(){
   body.querySelectorAll('[data-about-toggle]').forEach(b=>b.addEventListener('click',()=>{const panel=document.getElementById(b.getAttribute('aria-controls'));if(!panel)return;panel.hidden=!panel.hidden;state.pAboutOpen=panel.hidden?(state.pAboutOpen||[]).filter(id=>id!==b.dataset.aboutToggle):[...new Set([...(state.pAboutOpen||[]),b.dataset.aboutToggle])];b.setAttribute('aria-expanded',String(!panel.hidden));rememberParent();}));
   body.querySelectorAll('[data-parent-data]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();if(parentAccess&&!isTeacher())navigateParent(a.getAttribute('href'));}));
   bindParentHeader(body);
-  body.querySelectorAll('[data-plang]').forEach(b=>b.addEventListener('click',()=>{closeParentPopup(false);setLang(b.dataset.plang);$('#pMenu')?.focus({preventScroll:true});}));
+  bindSyncRejectionAck(body.querySelector('[data-issue="BQ-3002"]'));
+  $('#pAdmin')?.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button)return;e.preventDefault();if(!parentAccess||!adultUser?.admin)return;closeParentPopup(false);navigateParent('#eltern/kapitel/administration');});
+  body.querySelectorAll('[data-plang]').forEach(b=>b.addEventListener('click',()=>{closeParentPopup(false);setLang(b.dataset.plang);$('#aboutBody .bq-parent-flag')?.focus({preventScroll:true});}));
   [['#pSettings','settings'],['#pHelp','help'],['#pPractice','practice'],['#pAbout','aboutapp']].forEach(([sel,view])=>{ const b=$(sel); if(b) b.addEventListener('click',e=>{ if(b.tagName==='A'){if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button)return;e.preventDefault();} if(!parentAccess) return; closeParentPopup(false);if(view==='settings'&&isTeacher())return;openParentView(view); }); });
   ['#pSetBack','#pHelpBack','#pPracticeBack','#pAboutBack'].forEach(sel=>{const b=$(sel);if(b)b.addEventListener('click',e=>{if(b.tagName==='A'){if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button)return;e.preventDefault();}if(b.hasAttribute('data-settings-back')){const previous=parentReadings.get(parentEntry?.previous);if(previous?.hash.split('?')[0]==='#eltern/einstellungen'){rememberParent();history.back();}else{rememberParent();const previous=parentEntry?.previous||null;history.replaceState(null,'',parentHref('#eltern/einstellungen'));startParentEntry(previous);applyParentRoute();}}else closeParentView();});});
   body.querySelectorAll('[data-focus-setting]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();if(!parentAccess||isTeacher())return;const route=FOCUSED_SETTING_ROUTES[b.dataset.focusSetting];if(route){navigateParent('#eltern/einstellungen/'+route);if(b.dataset.profileTarget)openReadingTarget(document.querySelector(b.dataset.profileTarget==='profile'?'.pprofile-edit':'.pschool-edit'));}}));
@@ -24721,7 +24926,7 @@ function parentTopicRequestNotice(){
   const de=PL()==='de',requests=Object.keys(store.get('topicRequests',{})).filter(k=>WORLDS[k]&&isLocked(k)&&!isArchived(WORLDS[k]));if(!requests.length)return '';
   const k=requests[0],subject=SUBJECTS.find(s=>s.items.includes(k)),name=esc(playerName()||viewedKid()||(de?'Ihr Kind':'Your child'));
   const text=requests.length===1?(de?`${name} meldet: „We did this at school!“ · ${esc(WORLDS[k].name)}`:`${name} says: “We did this at school!” · ${esc(WORLDS[k].name)}`):(de?`${name} hat ${requests.length} Themen gemeldet, die schon in der Schule dran waren.`:`${name} reported ${requests.length} topics already covered at school.`);
-  return `<p class="phow" data-child-request-notice>📣 ${text} <a href="#eltern/fach/${subject.key}" data-request-view>${de?'Ansehen ›':'View ›'}</a></p>`;
+  return `<p class="phow bq-notice--success" data-child-request-notice>📣 ${text} <a class="bq-button bq-button--secondary bq-button--small" href="#eltern/fach/${subject.key}" data-request-view>${de?'Ansehen ›':'View ›'}</a></p>`;
 }
 function appendChildComingUp(body,s){
   const locked=s.items.filter(k=>WORLDS[k]&&!isArchived(WORLDS[k])&&isLocked(k));if(!locked.length)return;
@@ -24763,7 +24968,7 @@ function practiceSettingsHTML(){
   const de=PL()==='de',readonly=isTeacher();if(accountsOn()&&!viewedKid())return `<div class="bq-flow-nav"><a class="bq-button bq-button--secondary bq-back" href="#eltern" id="pPracticeBack">${de?'‹ Übersicht':'‹ Overview'}</a></div>${myKidsNote()}`;
   const data=practiceData(),focus=focusTopics(),manual=focusManualMode(),gaps=openGaps(),active=activeGap(),closed=gapData().closed,school=schoolData(),done=(school?.tasks||[]).filter(t=>!t.pending&&!t.manual?.withdrawn).sort((a,b)=>b.day.localeCompare(a.day)),pending=(school?.tasks||[]).filter(t=>t.pending);
   const displayFocus=manual?data.flatMap(s=>s.items).map(i=>i.id).filter(k=>focus.includes(k)):focus;
-  const header=`<div class="bq-flow-nav"><a class="bq-button bq-button--secondary bq-back" href="#eltern" id="pPracticeBack">${de?'‹ Übersicht':'‹ Overview'}</a></div><h1>${de?'Evaluations & Aufgabensteuerung':'Evaluations & Practice Settings'}</h1><p class="small">${esc(playerName()||viewedKid()||'')} · ${de?'gilt nur für dieses Kind':'applies only to this child'}</p>`;
+  const header=`<div class="bq-flow-nav"><a class="bq-button bq-button--secondary bq-back" href="#eltern" id="pPracticeBack">${de?'‹ Übersicht':'‹ Overview'}</a></div><h1>${de?'Evaluations & Aufgabensteuerung':'Evaluations & Practice Settings'}</h1><p class="small">${de?'Gilt nur für':'Applies only to'} ${esc(playerName()||viewedKid()||'')}.</p>`;
   const evaluations=viewerGrant()&&!viewerGrant().scope.includes('school')?'':`<section class="bq-card pcard"><div class="bq-row"><h2 data-bq-card-title>Evaluations</h2>${schoolEvaluationTarget()?`<a class="bq-button bq-button--primary" href="#eltern/evaluations" data-evaluation-new>${de?'Evaluation übernehmen':'Bring in an evaluation'}</a>`:''}</div>${done.slice(0,2).map(t=>`<div class="bq-table-row"><div><strong>${esc(t.title)}</strong> <span class="bq-muted">· ${fmtDay(t.day)} · ${esc(schoolArea(t.area,schoolTexts(de)))}</span></div><div class="bq-actions">${schoolTaskLevels(t).map(([k,n])=>`<span class="bq-badge bq-badge--assessment bq-badge--${k}">${n} × ${k.toUpperCase()}</span>`).join('')}</div></div>`).join('')||`<p>${de?'Noch keine Evaluation übernommen.':'No evaluation brought in yet.'}</p>`}<div class="bq-row"><p class="small">${done.length} ${de?'übernommen':'brought in'} · ${pending.length} Awaiting evaluation</p><a class="bq-button bq-button--text" href="#eltern/evaluations" data-practice-link>${de?'Alle Evaluations ›':'All evaluations ›'}</a></div></section>`;
   const represented=new Set(!manual&&active?.quests.some(k=>displayFocus.includes(k))?[active.s]:[]);
   const focusRows=displayFocus.map(k=>{const goals=!manual?gaps.filter(g=>represented.has(g.s)&&g.quests.includes(k)):[],a=assessQuest(k),details=manual?practiceBadge(de?'von Ihnen gewählt':'chosen by you','done'):[...goals.map(g=>practiceBadge(de?'Learning goal · wird extra geübt':'Learning goal · extra practice','learning')+practiceEvaluation(g.day,g.st)),...(classTopics().includes(k)?[practiceBadge('Areas of Development','area')]:[]),...(['rs','c'].includes(a.level)?[practiceBadge((de?'Übungsstand ':'Practice status ')+a.level.toUpperCase())]:[])].join('')||practiceBadge(de?'Startpaket':'Starter set');
@@ -24788,7 +24993,7 @@ function practiceSettingsHTML(){
 function schoolEvaluationStepsHTML(de){return `<ol class="steps bq-step-cards bq-step-list"><li class="bq-step-card"><strong><span data-bq-ordinal aria-hidden="true">1 · </span>${de?'Text holen':'Get the text'}</strong><p> · ${schoolNativeImportLabel(de)?(de?'Einfügen oder Aus Toddle':'Paste or From Toddle'):(de?'Text einfügen':'Paste text')}</p></li><li class="bq-step-card"><strong><span data-bq-ordinal aria-hidden="true">2 · </span>${de?'Vor dem Senden prüfen':'Check before sending'}</strong><p> · ${de?'Big Quest ersetzt Namen auf diesem Gerät. Sie erlauben den Versand je Evaluation.':'Big Quest replaces names on this device. You give permission for each evaluation.'}</p></li><li class="bq-step-card"><strong><span data-bq-ordinal aria-hidden="true">3 · </span>${de?'Vorschau prüfen':'Check preview'}</strong></li><li class="bq-step-card"><strong><span data-bq-ordinal aria-hidden="true">4 · </span>${de?'Bestätigen':'Confirm'}</strong><p> · ${de?'erst dann wird gespeichert':'only then is it saved'}</p></li></ol>`;}
 function evaluationsViewHTML(){const de=PL()==='de';return `<section id="pEvaluations"><a class="bq-button bq-button--secondary bq-back" href="#eltern/steuerung" data-practice-go>${de?'‹ Evaluations & Aufgabensteuerung':'‹ Evaluations & Practice Settings'}</a>${viewerGrant()&&!viewerGrant().scope.includes('school')?`<p>${de?'Für diese Ansicht liegt keine Freigabe vor.':'This view is not included in your grant.'}</p>`:`${schoolHTML(true)}`}</section>`;}
 function bindPracticeSettings(body){
-  body.querySelectorAll('[data-practice-link],[data-request-view],[data-parent-load-help]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();navigateParent(a.getAttribute('href'));}));
+  body.querySelectorAll('[data-practice-link],[data-request-view]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();navigateParent(a.getAttribute('href'));}));
   body.querySelectorAll('[data-evaluation-new]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();if(!parentAccess||isTeacher()||!schoolEvaluationTarget())return;navigateParent('#eltern/evaluations');$('#aboutBody [data-eval-action="open"]')?.click();}));
   body.querySelectorAll('[data-quest-available]').forEach(c=>c.addEventListener('click',()=>{setQuestAvailable(c.dataset.questAvailable,c.getAttribute('aria-checked')!=='true');renderHome();renderSheets();}));
   body.querySelectorAll('[data-focus-quest]').forEach(c=>c.addEventListener('change',async()=>{if(!parentAccess||isTeacher()||isLocked(c.dataset.focusQuest))return;if(!await setFocusMode('manual')){if(c.isConnected&&!focusQuestionCancel)renderSheets();return;}const k=c.dataset.focusQuest,old=store.get('focusManual',[]),nu=c.checked?uniq(old.concat([k])):old.filter(x=>x!==k);store.set('focusManual',nu);listEvents('focusManual',old,nu).forEach(p=>eventHook('list_set',p));renderHome();renderSheets();}));
@@ -24873,8 +25078,8 @@ function syncViewUser(){
 }
 function myKidsNote(){
   const de=PL()==='de', kids=myKids().filter(u=>!u.test);
-  if(!kids.length) return `<p class="phow pnokid">👧 ${adultUser && (adultUser.role==='teacher' || adultUser.admin) ? (de?'Noch keine Freigabe: Den Lernstand eines Kindes sehen Sie, sobald seine Eltern Ihnen Einblick geben – auf dem Gerät, auf dem das Kind übt.':'No grant yet: you see a child’s progress once its parents give you access – on the device where the child practices.') : (de?'Ihnen ist noch kein Kind zugeordnet.':'No child is assigned to you yet.')}</p>`;
-  return `<div class="bq-card pcard pnokid"><h2>${de?'Meine Kinder':'My children'}</h2>${kids.map(u=>`<p>👧 <b>${esc(u.user)}</b> – ${de?'Daten auf dem Gerät des Kindes. Sie sehen sie dort.':'data on your child’s device. You can see them there.'}</p>`).join('')}</div>`;
+  if(!kids.length) return `<p class="phow pnokid">👧 ${adultUser && (adultUser.role==='teacher' || adultUser.admin) ? (de?'Noch keine Freigabe: Den Lernstand eines Kindes sehen Sie, sobald die Eltern Ihnen Einblick geben. Das tun sie auf dem Gerät, auf dem ihr Kind übt.':'No access granted yet: You can see a child’s learning record once the parents give you access. They do this on the device where their child practices.') : (de?'Ihnen ist noch kein Kind zugeordnet.':'No child is assigned to you yet.')}</p>`;
+  return `<div class="bq-card pcard pnokid"><h2>${de?'Meine Kinder':'My children'}</h2>${kids.map(u=>`<p>👧 <b>${esc(kidChipLabel(u.user))}</b> ${de?'übt auf einem eigenen Gerät. Den Lernstand sehen Sie dort.':'practices on a separate device. You can see the learning record there.'}</p>`).join('')}</div>`;
 }
 const isTestUser = user => !!(APP_ACCOUNTS && APP_ACCOUNTS.users.some(u=>u.user===user && u.test));
 function switchChild(user){
@@ -24992,6 +25197,7 @@ function bindParentPopupDocument(){
   document.addEventListener('click',e=>{if(activeParentPopup&&!activeParentPopup.popup.contains(e.target)&&!activeParentPopup.trigger.contains(e.target))closeParentPopup();});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(activeParentPopup){e.preventDefault();closeParentPopup();}else if(activeParentExit){e.preventDefault();closeParentExit(false);}}});
 }
+const PARENT_FLAGS={de:'<svg class="bq-flag" viewBox="0 0 30 18" aria-hidden="true"><rect width="30" height="6" fill="#000"/><rect y="6" width="30" height="6" fill="#DD0000"/><rect y="12" width="30" height="6" fill="#FFCE00"/></svg>',en:'<svg class="bq-flag" viewBox="0 0 38 20" aria-hidden="true"><rect width="38" height="20" fill="#fff"/><rect y="0.00" width="38" height="1.54" fill="#B22234"/><rect y="3.08" width="38" height="1.54" fill="#B22234"/><rect y="6.15" width="38" height="1.54" fill="#B22234"/><rect y="9.23" width="38" height="1.54" fill="#B22234"/><rect y="12.31" width="38" height="1.54" fill="#B22234"/><rect y="15.38" width="38" height="1.54" fill="#B22234"/><rect y="18.46" width="38" height="1.54" fill="#B22234"/><rect width="15.2" height="10.77" fill="#3C3B6E"/><circle cx="1.6" cy="1.5" r=".6" fill="#fff"/><circle cx="4.6" cy="1.5" r=".6" fill="#fff"/><circle cx="7.6" cy="1.5" r=".6" fill="#fff"/><circle cx="10.6" cy="1.5" r=".6" fill="#fff"/><circle cx="13.6" cy="1.5" r=".6" fill="#fff"/><circle cx="1.6" cy="4.1" r=".6" fill="#fff"/><circle cx="4.6" cy="4.1" r=".6" fill="#fff"/><circle cx="7.6" cy="4.1" r=".6" fill="#fff"/><circle cx="10.6" cy="4.1" r=".6" fill="#fff"/><circle cx="13.6" cy="4.1" r=".6" fill="#fff"/><circle cx="1.6" cy="6.7" r=".6" fill="#fff"/><circle cx="4.6" cy="6.7" r=".6" fill="#fff"/><circle cx="7.6" cy="6.7" r=".6" fill="#fff"/><circle cx="10.6" cy="6.7" r=".6" fill="#fff"/><circle cx="13.6" cy="6.7" r=".6" fill="#fff"/><circle cx="1.6" cy="9.3" r=".6" fill="#fff"/><circle cx="4.6" cy="9.3" r=".6" fill="#fff"/><circle cx="7.6" cy="9.3" r=".6" fill="#fff"/><circle cx="10.6" cy="9.3" r=".6" fill="#fff"/><circle cx="13.6" cy="9.3" r=".6" fill="#fff"/></svg>'};
 function parentHeaderHTML(){
   const de=PL()==='de',close=accountsOn()?(de?'Abmelden':'Log out'):(de?'Sperren':'Lock');
   const routeChild=state.routeKidId&&parentKidAccess(state.routeKidId),kid=routeChild?.user||viewedKid(),kids=kidChoices();if(routeChild?.user&&!kids.includes(routeChild.user))kids.push(routeChild.user);
@@ -24999,13 +25205,13 @@ function parentHeaderHTML(){
   const selected=kids.length>1?`<button type="button" class="bq-button bq-parent-child bq-parent-trigger" id="pKidTrigger" data-selected-child="${esc(kid||'')}" data-parent-trigger="children" aria-expanded="false" aria-controls="pKidPopup"><span>${esc(label)}</span> <span aria-hidden="true">▾</span></button>`:`<span class="bq-parent-child" id="pKid" data-selected-child="${esc(kid||'')}">${esc(label)}</span>`;
   const childOption=u=>`<button type="button" class="bq-button bq-button--secondary bq-parent-item" data-parent-child="${esc(u)}" aria-pressed="${u===kid}">${isTestUser(u)?'🧪 ':''}${esc(kidChipLabel(u))}</button>`,real=kids.filter(u=>!isTestUser(u)),tests=kids.filter(isTestUser);
   const children=kids.length>1?`<div class="bq-parent-popup bq-parent-children" id="pKidPopup" hidden role="group" aria-label="${de?'Kind auswählen':'Choose a child'}">${real.map(childOption).join('')}${tests.length?`<div class="bq-stack" role="group" data-parent-test-children aria-label="${de?'Testkinder':'Test children'}"><strong class="bq-muted">${de?'Testkinder':'Test children'}</strong>${tests.map(childOption).join('')}</div>`:''}</div>`:'';
-  const languages=`<div class="bq-parent-language" role="group" aria-label="${de?'Sprache':'Language'}"><span class="bq-muted">${de?'Sprache':'Language'}</span>${[['de','Deutsch'],['en','English']].map(([lang,text])=>`<button type="button" class="bq-button bq-button--secondary bq-parent-item" data-plang="${lang}" aria-pressed="${PL()===lang}">${text}</button>`).join('')}</div>`;
-  const menu=`<nav class="bq-parent-popup bq-parent-menu" id="pMenuPopup" hidden aria-label="${de?'Elternmenü':'Grown-ups menu'}"><a class="bq-button bq-button--secondary bq-parent-item" id="pPractice" href="${esc(parentHref(VIEW_HASH.practice))}"${state.pview==='practice'?' aria-current="page"':''}>${de?'Evaluations & Aufgabensteuerung':'Evaluations & Practice Settings'}</a>${isTeacher()?'':`<a class="bq-button bq-button--secondary bq-parent-item" id="pSettings" href="${esc(parentHref(VIEW_HASH.settings))}"${state.pview==='settings'?' aria-current="page"':''}>${de?'⚙ Einstellungen':'⚙ Settings'}</a>`}${languages}<a class="bq-button bq-button--secondary bq-parent-item" id="pAbout" href="${esc(parentHref(VIEW_HASH.aboutapp))}"${state.pview==='aboutapp'?' aria-current="page"':''}>${de?'Über Big Quest':'About Big Quest'}</a><div class="bq-parent-logout"><button type="button" class="bq-button bq-button--secondary bq-parent-item" id="parentClose">${close}</button></div></nav>`;
+  const other=de?'en':'de',language=`<button type="button" class="bq-button bq-button--secondary bq-parent-flag" data-plang="${other}" aria-label="${de?'English':'Deutsch'}">${PARENT_FLAGS[other]}</button>`;
+  const menu=`<nav class="bq-parent-popup bq-parent-menu" id="pMenuPopup" hidden aria-label="${de?'Elternmenü':'Grown-ups menu'}"><a class="bq-button bq-button--secondary bq-parent-item" id="pPractice" href="${esc(parentHref(VIEW_HASH.practice))}"${state.pview==='practice'?' aria-current="page"':''}>${de?'Evaluations & Aufgabensteuerung':'Evaluations & Practice Settings'}</a>${isTeacher()?'':`<a class="bq-button bq-button--secondary bq-parent-item" id="pSettings" href="${esc(parentHref(VIEW_HASH.settings))}"${state.pview==='settings'?' aria-current="page"':''}>${de?'⚙ Einstellungen':'⚙ Settings'}</a>`}<a class="bq-button bq-button--secondary bq-parent-item" id="pAbout" href="${esc(parentHref(VIEW_HASH.aboutapp))}"${state.pview==='aboutapp'?' aria-current="page"':''}>${de?'Über Big Quest':'About Big Quest'}</a>${accountsOn()&&adultUser?.admin?`<a class="bq-button bq-button--secondary bq-parent-item" id="pAdmin" href="${esc(parentHref('#eltern/kapitel/administration'))}">🛠 Administration</a>`:''}</nav>`;
   const overview=!state.pview&&!state.psubj&&!kontoBlatt&&!parentRoute()?.chapter;
   const brand=overview?`<div class="bq-parent-head-child"><div class="bq-child-brand"><h1><span class="bq-child-brand-title">Big Quest</span></h1><p class="bq-child-motto">Be curious. Be brave. Keep growing. <span aria-hidden="true">🕯️</span></p></div></div>`:'';
-  let h=`<div class="bq-parent-head">${brand}<header class="phdr bq-card bq-parent-header"><div class="bq-parent-bar"><div class="bq-parent-title"><h2>${de?'Elternbereich':'Grown-ups area'} ·</h2>${selected}</div><div class="bq-parent-actions"><a class="bq-button bq-button--secondary" id="pHelp" href="${esc(parentHref(VIEW_HASH.help))}"${state.pview==='help'?' aria-current="page"':''}>${de?'Hilfe':'Help'}</a><button type="button" class="bq-button bq-button--icon bq-parent-trigger" id="pMenu" data-parent-trigger="menu" aria-label="${de?'Menü':'Menu'}" aria-expanded="false" aria-controls="pMenuPopup">☰</button></div></div>${children}${menu}`;
+  let h=`<div class="bq-parent-head">${brand}<header class="phdr bq-card bq-parent-header"><div class="bq-parent-bar"><button type="button" class="bq-button bq-button--icon bq-parent-trigger" id="pMenu" data-parent-trigger="menu" aria-label="${de?'Menü':'Menu'}" aria-expanded="false" aria-controls="pMenuPopup">☰</button>${language}<a class="bq-button bq-button--secondary" id="pHelp" href="${esc(parentHref(VIEW_HASH.help))}"${state.pview==='help'?' aria-current="page"':''}>${de?'Hilfe':'Help'}</a><span class="bq-parent-spacer"></span><button type="button" class="bq-button bq-button--secondary" id="parentClose">${close}</button></div>${menu}<div class="bq-parent-title"><h2>👪 ${de?'Elternbereich':'Grown-ups area'}</h2><span class="bq-parent-spacer"></span><span class="bq-parent-kid">${childName?`<span class="bq-muted">${de?'Kind':'Child'}</span>`:''}${selected}</span></div>${children}`;
   if(accountsOn()&&kid&&isTestUser(kid))h+=`<div class="phdr-test bq-notice bq-notice--warning">🧪 <b>${de?'Hier stehen Testdaten.':'You are looking at test data.'}</b><button type="button" class="bq-button bq-button--primary" id="pPlayTest">▶ ${de?'Als Testkind spielen':'Play as test child'}</button>${store.get('sessionPrev',null)?`<button type="button" class="bq-button bq-button--secondary" id="pRealData">${de?'Zurück zu echten Daten':'Back to real data'}</button>`:''}</div>`;
-  if(KONTO_UI&&adultUser)h+=`<div class="bq-row bq-muted" id="kSync" role="status">${kontoZeileHTML()}</div>`;
+  if(KONTO_UI&&adultUser)h+=`<p class="bq-row bq-muted" id="kSync" role="status">${kontoZeileHTML()}</p>`;
   if(isTeacher()&&viewerGrant())h+=`<p class="phow" data-teacher-banner>${de?'Lehrkraft-Ansicht · nur lesend · Freigabe bis':'Teacher view · read-only · access until'} ${fmtDay(viewerGrant().until).slice(0,5)}</p>`;
   return h+'</header></div>';
 }
@@ -25249,7 +25455,7 @@ function loginDone(u, welcomed){
    of account - no password, no key) and a copy of the person keys that cannot be exported (IndexedDB bqt_konto) until
    "Log out". Children, partners and grants come with task "Einladungen"; syncing with the storage is a task of its own. */
 const kontoOffen=new Map(), kontoFehlerListe=[], kontoAlt=new Map();
-let kontoKeysReady=Promise.resolve();
+let kontoKeysReady=Promise.resolve(),kontoKeyAttempt=0;
 let kontoZug=null, kontoLinkFp=null, kontoBlatt=null;
 let kontoNativeGeraet=null, kontoNativeSpeicherfehler=false;
 function kontoNativeBruecke(){
@@ -25673,23 +25879,25 @@ async function kontoWiederPasswort(u, pw){
 }
 /* copies of the person keys on this device (not exportable; concept 8.2, 10.4) - IndexedDB, since a key that cannot be
    exported cannot be written as text. Without IndexedDB (tests without a browser) they stay in memory only. */
-function kontoIdb(){ return new Promise((res,rej)=>{ const r=indexedDB.open('bqt_konto',1); r.onupgradeneeded=()=>r.result.createObjectStore('schluessel',{keyPath:'kennung'}); r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); }); }
-async function kontoIdbTun(modus, tun){
-  if(typeof indexedDB==='undefined') return null;
-  const db=await kontoIdb();
-  try{ return await new Promise((res,rej)=>{ const t=db.transaction('schluessel',modus), r=tun(t.objectStore('schluessel')); t.oncomplete=()=>res(r?r.result:null); t.onerror=()=>rej(t.error); t.onabort=()=>rej(t.error); }); }
-  finally{ db.close(); }
+function kontoIdb(signal){ return new Promise((res,rej)=>{if(signal?.aborted){rej(parentLoadAbortError());return;}const r=indexedDB.open('bqt_konto',1);const abort=()=>rej(parentLoadAbortError()),clean=()=>signal?.removeEventListener('abort',abort);if(signal?.aborted)return abort();signal?.addEventListener('abort',abort,{once:true});r.onupgradeneeded=()=>r.result.createObjectStore('schluessel',{keyPath:'kennung'});r.onsuccess=()=>{clean();if(signal?.aborted){r.result.close();return abort();}res(r.result);};r.onerror=()=>{clean();rej(r.error);};}); }
+async function kontoIdbTun(modus,tun,signal){
+  if(typeof indexedDB==='undefined')return null;
+  const db=await kontoIdb(signal);let transaction;
+  const abort=()=>{try{transaction?.abort();}catch(e){}};signal?.addEventListener('abort',abort,{once:true});
+  try{return await parentLoadAwait(()=>new Promise((res,rej)=>{transaction=db.transaction('schluessel',modus);const r=tun(transaction.objectStore('schluessel'));transaction.oncomplete=()=>res(r?r.result:null);transaction.onerror=()=>rej(transaction.error);transaction.onabort=()=>rej(parentLoadAbortError());}),signal);}
+  finally{signal?.removeEventListener('abort',abort);db.close();}
 }
-async function kontoSchluesselLaden(){
+async function kontoSchluesselLaden(signal){
+  const attempt=++kontoKeyAttempt;
   try{
-    for(const x of (await kontoIdbTun('readonly', s=>s.getAll()))||[]) if(x && x.kennung && !kontoOffen.has(x.kennung)){
-      const {kennung, ...o}=x; kontoOffen.set(kennung, o);
-    }
-  }
-  catch(e){ kontoFehlerListe.push('laden: '+String(e&&e.message||e)); }
+    const entries=await kontoIdbTun('readonly',store=>store.getAll(),signal);
+    if(signal?.aborted||attempt!==kontoKeyAttempt)return false;
+    for(const x of entries||[])if(x&&x.kennung&&!kontoOffen.has(x.kennung)){const{kennung,...o}=x;kontoOffen.set(kennung,o);}
+    return true;
+  }catch(e){if(signal)throw e;kontoFehlerListe.push('laden: '+String(e&&e.message||e));return false;}
 }
-function kontoAbmelden(id){ if(!id) return; kontoOffen.delete(id); kontoAlt.delete(id); kontoIdbTun('readwrite', s=>s.delete(id)).catch(e=>kontoFehlerListe.push('loeschen: '+String(e&&e.message||e))); }
-function kontoAlleAbmelden(){ kontoOffen.clear(); kontoAlt.clear(); kontoBlatt=null; kontoIdbTun('readwrite', s=>s.clear()).catch(e=>kontoFehlerListe.push('loeschen: '+String(e&&e.message||e))); }
+function kontoAbmelden(id){ if(!id)return Promise.resolve(true);kontoKeyAttempt++;kontoOffen.delete(id);kontoAlt.delete(id);return kontoIdbTun('readwrite',s=>s.delete(id)).then(()=>true,e=>{kontoFehlerListe.push('loeschen: '+String(e&&e.message||e));return false;}); }
+function kontoAlleAbmelden(){ kontoKeyAttempt++;kontoOffen.clear();kontoAlt.clear();kontoBlatt=null;return kontoIdbTun('readwrite',s=>s.clear()).then(()=>true,e=>{kontoFehlerListe.push('loeschen: '+String(e&&e.message||e));return false;}); }
 /* ---------- task "Einladungen - Oberflaeche" (05.11.; concept 10.2-10.4, US9.5-US9.7) ----------
    Test build with accounts only (KONTO_UI). Grown-ups area, ⚙: "👪 Familie" (parents: add a child with a start QR code,
    invite the second parent, a child's new password, withdraw open invitations) and "📱 Meine Geräte" (devices of the
@@ -25718,7 +25926,7 @@ function kontoCodeHinweisBinden(){
     `<p class="kverb">✓ ${de?'Passwort geändert. Sie sind jetzt angemeldet.':'Password changed. You are now logged in.'}</p><p class="small">${de?'Bitte sichern Sie jetzt den neuen Wiederherstellungscode oder tippen Sie auf „Später“.':'Please save the new recovery code now or tap “Later”.'}</p>`,
     {weiterText:de?'Später':'Later', focus:false});
 }
-let kontoLauf=null, kontoNochmal=false, kontoBericht=null, kontoTaktAn=false;
+let kontoLauf=null, kontoOperation=null, kontoNochmal=false, kontoBericht=null, kontoTaktAn=false;
 /* an opened account as the modules want it (user name, stand, ursprung; after the first login where it belongs; alt) */
 function kontoKonto(id){
   const o=kontoOffen.get(id); if(!o) return null;
@@ -25738,13 +25946,25 @@ function kontoGeraetName(){
   return anmGeraetName({ua:(navigator && navigator.userAgent)||'', touch:(navigator && navigator.maxTouchPoints)>1, standalone:isStandalone()});
 }
 /* one sync at a time; a call during a running one asks for one more round and gets the running one */
-function kontoAbgleich(){
-  if(!KONTO_UI || !kontoOffen.size || !kontoZugang()) return Promise.resolve(null);
-  if(kontoLoeschtGerade) return Promise.resolve(null);                                   // a deletion is running (it syncs itself)
-  if(Date.now()<kontoStatus.wartenBis){ kontoPlanen(); return Promise.resolve(null); }   // hourly limit: wait, do not ask again
-  if(kontoLauf){ kontoNochmal=true; return kontoLauf; }
-  const p=kontoAbgleichLauf(); kontoLauf=p;
-  p.then(()=>{ if(kontoLauf===p) kontoLauf=null; kontoPlanen(); });
+function kontoAbgleich({signal,frisch=false,abbrechen=false}={}){
+  if(abbrechen||frisch&&kontoLauf){
+    const old=kontoLauf;kontoOperation?.abort();
+    return parentLoadAwait(Promise.resolve(old).catch(()=>null),signal).then(()=>abbrechen?null:kontoAbgleich({signal}));
+  }
+  if(signal?.aborted)return Promise.reject(parentLoadAbortError());
+  if(!KONTO_UI||!kontoOffen.size||!kontoZugang())return Promise.resolve(null);
+  if(kontoLoeschtGerade)return Promise.resolve(null);
+  if(Date.now()<kontoStatus.wartenBis){kontoPlanen();return Promise.resolve(null);}
+  if(kontoLauf){kontoNochmal=true;return kontoLauf;}
+  const operation=createParentLoadOperation({signal,timeout:null}),base=kontoZugang();
+  operation.closed=false;operation.finishing=false;
+  operation.ablage={getItem:key=>{if(operation.closed)throw parentLoadAbortError();return localStorage.getItem(key);},setItem:(key,value)=>{
+    if(operation.closed||operation.signal.aborted&&(!operation.finishing||!['bqt_abgleichBeobachtung','bqt_abgleichVerworfen'].includes(key)))throw parentLoadAbortError();
+    localStorage.setItem(key,value);if(/events$/i.test(String(key)))evNeuLaden();
+  }};
+  operation.zugang=base?.mitSignal?base.mitSignal(operation.signal):base;
+  kontoOperation=operation;const p=kontoAbgleichLauf(operation);kontoLauf=p;
+  const done=()=>{if(kontoLauf===p){kontoLauf=null;if(kontoOperation===operation)kontoOperation=null;}kontoPlanen();};p.then(done,done);
   return p;
 }
 /* a child in the middle of a round: nothing new goes into the app now (values never change under its hands) */
@@ -25753,30 +25973,33 @@ const kontoInRunde = () => state.screen==='play';
    own entry written while the sync is still running then never overwrites what the sync just brought in */
 const kontoAblage={getItem:k=>localStorage.getItem(k), setItem:(k,v)=>{ localStorage.setItem(k,v); if(/events$/i.test(String(k))) evNeuLaden(); }};
 const KONTO_SPEICHERFEHLER=['offline','zugang','limit'];
-async function kontoAbgleichLauf(){
-  let r=null;
+async function kontoAbgleichLauf(operation){
+  let r=null,complete=false;const lastSuccessful=kontoStatus.letzter;
+  const observation=beginSyncRejectionObservation(operation.ablage);
+  try{
   do{
     kontoNochmal=false;
-    const z=kontoZugang(), ids=[...kontoOffen.keys()];
+    operation.check();const z=operation.zugang, ids=[...kontoOffen.keys()];
     if(!z || !ids.length) break;
     if(Date.now()<kontoStatus.wartenBis) break;
     const offen=kontoStatus.neu; kontoStatus.neu=false; kontoStatus.versuch=Date.now();
     let fehler=null, warten=0;
     try{
       const vorher=kontoEinladungen(), runde=kontoInRunde();
-      r=await anmAbgleich({ablage:kontoAblage, zugang:z, konten:ids.map(kontoKonto), now:Date.now(), heute:dayKey(), geraetName:kontoGeraetName(), inDieApp:!runde});
+      r=await operation.wait(()=>anmAbgleich({ablage:operation.ablage, zugang:z, konten:ids.map(kontoKonto), now:Date.now(), heute:dayKey(), geraetName:kontoGeraetName(), inDieApp:!runde}));operation.check();
       const codes=Object.values((r.bericht&&r.bericht.bereiche)||{}).map(b=>b.fehler);
       fehler=r.limit!==undefined?'limit':codes.includes('zugang')?'zugang':codes.includes('offline')?'offline':null;
       if(fehler==='limit') warten=r.limit;
-      if(r.bericht){kontoStatus.rejectionSince=r.bericht.verworfen?.length?kontoStatus.versuch:null;kontoStatus.veraltet=(r.bericht.veraltet||[]).slice();}   // keys renewed on another device
+      if(r.bericht){kontoStatus.veraltet=(r.bericht.veraltet||[]).slice();}   // keys renewed on another device
       kontoNachAbgleich(r, vorher);
-      if(!fehler) await kontoKindPendingNachAbgleich();
+      if(!fehler) await operation.wait(()=>kontoKindPendingNachAbgleich(operation.signal));
     }catch(err){
       r=null;
       if(err && KONTO_SPEICHERFEHLER.includes(err.code)){ fehler=err.code; if(fehler==='limit') warten=Number.isFinite(err.wartezeit)?err.wartezeit:60000; }
       else kontoFehlerListe.push('abgleich: '+String(err&&err.message||err));
     }
-    const pendingGeaendert=await kontoKindPendingPruefen();
+    if(operation.signal.aborted)break;
+    const pendingGeaendert=await operation.wait(()=>kontoKindPendingPruefen(operation.signal));operation.check();
     kontoStatus.fehler=fehler;
     if(fehler==='limit') kontoStatus.wartenBis=Date.now()+Math.max(1000, warten||0);
     if(!fehler) kontoStatus.letzter=Date.now();
@@ -25786,6 +26009,16 @@ async function kontoAbgleichLauf(){
     kontoZeileAuffrischen();
     if(pendingGeaendert) kontoNeuZeichnen(true);
   }while(kontoNochmal);
+  complete=true;
+  }finally{
+    if(operation.signal.aborted){r=null;kontoStatus.fehler='offline';kontoStatus.neu=true;kontoStatus.letzter=lastSuccessful;}
+    operation.finishing=true;
+    try{
+      const report=finishSyncRejectionObservation(operation.ablage,observation,Date.now(),complete&&r!==null&&!operation.signal.aborted);
+      if(report&&r)r.bericht=report;
+    }catch(err){r=null;kontoFehlerListe.push('abgleich: '+String(err&&err.message||err));}
+    operation.closed=true;operation.close();kontoZeileAuffrischen();
+  }
   return r;
 }
 /* own entries (eventHook): send them soon - at most every KONTO_SENDEN_MS, bundled */
@@ -25914,8 +26147,8 @@ function kontoZeileHTML(){
   else if(s.fehler==='zugang') teile.push(`🔑 ${de?'Der Zugangscode dieses Geräts passt nicht mehr (abgelaufen oder ungültig).':'The access code of this device no longer works (expired or not valid).'} <button type="button" class="bq-button btn small" id="kTokenNeu">${de?'Gerät neu verbinden':'Connect again'}</button>`);
   else if(s.fehler==='limit') teile.push(de?`⏳ Gerade zu viele Abgleiche – ab ${kontoUhrzeit(s.wartenBis)} geht es weiter.`:`⏳ Too many syncs just now – it goes on from ${kontoUhrzeit(s.wartenBis)}.`);
   teile.push(`🔄 ${de?'Letzter Abgleich':'Last sync'}: ${s.letzter?kontoVor(jetzt-s.letzter, de):(de?'noch keiner':'none yet')}`);
-  const v=scopedRejectionCount();
-  if(v) teile.push(`BQ-3002 · ${de?`${v} gespeicherte ${v===1?'Zurückweisung':'Zurückweisungen'}`:`${v} saved ${v===1?'rejection':'rejections'}`} <a href="#eltern/hilfe/BQ-3002" data-sync-details>${de?'Details und Lösung':'Details and solution'}</a>`);
+  const v=scopedRejectionCount(true);
+  if(v) teile.push(`BQ-3002 · ${de?`${v} aktuelle ${v===1?'Zurückweisung':'Zurückweisungen'}`:`${v} current ${v===1?'rejection':'rejections'}`} <a class="bq-inline-link" href="#eltern/hilfe/BQ-3002" data-sync-details>${de?'Details und Lösung ›':'Details and solution ›'}</a>`);
   return teile.join(' · ')+` <button type="button" class="info-btn" data-help="abgleich" aria-label="Info">ⓘ</button>`;
 }
 const kontoUhrzeit = ms => { const d=new Date(ms); return pad(d.getHours())+':'+pad(d.getMinutes()); };
@@ -25924,7 +26157,7 @@ function kontoZeileAuffrischen(){
   if(!KONTO_UI || !parentAccess) return;
   const body=$('#aboutBody'), z=body.querySelector('#kSync');
   if(z){ z.innerHTML=kontoZeileHTML(); kontoZeileBinden(z); }
-  const issue=body.querySelector('[data-issue="BQ-3002"]');if(issue){const reading=readingState(body,window);issue.outerHTML=syncRejectionsHTML();restoreReading(body,window,reading);}
+  const issue=body.querySelector('[data-issue="BQ-3002"]');if(issue){const reading=readingState(body,window);issue.outerHTML=syncRejectionsHTML();bindSyncRejectionAck(body.querySelector('[data-issue="BQ-3002"]'));restoreReading(body,window,reading);}
   const labels=body.querySelectorAll('[data-eval-sync]');
   if(!labels.length) return;
   const synced=anmSchuleAbgeglicheneRevisionen(localStorage, schoolKid()), de=PL()==='de';
@@ -26017,7 +26250,7 @@ function kontoKindPendingHinweise(){
     return {id, name, status:s.status, selbst};
   }).filter(Boolean);
 }
-async function kontoKindPendingPruefen(){
+async function kontoKindPendingPruefen(signal){
   const ids=Object.keys(kontoKindPending());
   let geaendert=false;
   for(const id of ids){
@@ -26027,7 +26260,9 @@ async function kontoKindPendingPruefen(){
       geaendert=true;
       continue;
     }
-    if(kind && await kontoKindIstBereit(id)){
+    if(signal?.aborted)throw parentLoadAbortError();
+    if(kind && await kontoKindIstBereit(id,{signal})){
+      if(signal?.aborted)throw parentLoadAbortError();
       const hatte=!!kontoKindPendingStand(id);
       kontoKindPendingUebernehmen(id);
       if(hatte) geaendert=true;
@@ -26085,23 +26320,25 @@ function kontoKindPendingUebernehmen(id){
   kontoNeuEintrag(); kontoNochmal=true;
   return liste.length;
 }
-async function kontoKindPendingNachAbgleich(){
+async function kontoKindPendingNachAbgleich(signal){
   for(const id of [...kontoOffen.keys()]){
+    if(signal?.aborted)throw parentLoadAbortError();
     const k=kontoOffen.get(id); if(!k || k.art!=='child') continue;
     const s=kontoKindPendingStand(id); if(!s) continue;
     if(s.kopiert){ kontoKindPendingUebernehmen(id); continue; }
-    if(await kontoKindIstBereit(id)) kontoKindPendingUebernehmen(id);
+    if(await kontoKindIstBereit(id,{signal})){if(signal?.aborted)throw parentLoadAbortError();kontoKindPendingUebernehmen(id);}
   }
 }
 /* ---------- a child after its login: practise only once a parent's device took it in ---------- */
-async function kontoKindIstBereit(id){
+async function kontoKindIstBereit(id,{signal,allowEmpty=false}={}){
+  if(signal?.aborted)throw parentLoadAbortError();
   const parent=kontoIch();
   if(parentAccess&&parent?.art==='parent'&&kontoVerb(parent).kinder.some(c=>c.id===id)){
-    return anmKindDatenGeladen({ablage:localStorage,kind:id,bericht:kontoBericht?.bericht});
+    return anmKindDatenGeladen({ablage:localStorage,kind:id,bericht:kontoBericht?.bericht,allowEmpty});
   }
   const z=kontoZugang(), k=kontoKonto(id); if(!z || !k) return false;
-  try{ return await anmKindBereit({ablage:localStorage, zugang:z, konto:k, now:Date.now()}); }
-  catch(e){ kontoFehlerListe.push('bereit: '+String(e&&e.message||e)); return false; }
+  try{ return await parentLoadAwait(()=>anmKindBereit({ablage:localStorage, zugang:z.mitSignal?z.mitSignal(signal):z, konto:k, now:Date.now()}),signal); }
+  catch(e){if(signal?.aborted)throw e; kontoFehlerListe.push('bereit: '+String(e&&e.message||e)); return false; }
 }
 function kontoElternStart(user,weiter){
   parentLoading?.cancel();const epoch=parentEpoch,id=user.id;
@@ -26110,13 +26347,22 @@ function kontoElternStart(user,weiter){
   $('#loginBody').innerHTML=`<h2>Welcome to Big Quest</h2><p>One moment … Getting your things ready.</p><p id="parentLoadProgress" class="small" role="status"></p>`;
   show('login',{waitingForParent:true});
   parentLoading=createParentLoading({
-    isCurrent:current,children:()=>kontoVerb(kontoIch()).kinder.map(c=>c.id),ready:kontoKindIstBereit,
-    sync:async()=>{await kontoKeysReady;if(!current())return;await parentLoading?.refresh();const r=await kontoAbgleich();if(!current())return;if(!r||kontoStatus.fehler||Object.values(r.bericht?.bereiche||{}).some(b=>b.fehler&&!['geloescht'].includes(b.fehler)))throw new Error('Parent progress loading failed');languageReady=true;},
+    isCurrent:current,children:()=>kontoVerb(kontoIch()).kinder.map(c=>c.id),ready:(id,options)=>kontoKindIstBereit(id,{...options,allowEmpty:true}),
+    sync:async({signal})=>{await kontoAbgleich({signal,abbrechen:true});await kontoSchluesselLaden(signal);if(!current()||signal.aborted)return;kontoKontenAuffrischen();kontoTaktStarten();await parentLoading?.refresh();const r=await kontoAbgleich({signal,frisch:true});if(!current()||signal.aborted)return;if(!r||kontoStatus.fehler||Object.values(r.bericht?.bereiche||{}).some(b=>b.fehler&&!['geloescht'].includes(b.fehler)))throw new Error('Parent progress loading failed');languageReady=true;},
     progress:value=>{if(!current())return;const el=$('#parentLoadProgress');if(el)el.textContent=!kontoIch()||!(languageReady||['en','de'].includes(store.get('parentLang',null)))||value.total===null?'':PL()==='de'?`${value.loaded} von ${value.total} geladen …`:`${value.loaded} of ${value.total} loaded …`;},
-    open:()=>{if(current())weiter();},
-    status:value=>{if(!current())return;const redraw=parentLoadNotice!==null||value.state!=='ready';parentLoadNotice=value.state==='ready'?null:value;if(redraw&&state.screen==='about'&&state.aboutTab==='sheets')renderSheets();}
+    open:()=>{if(current()&&!(state.screen==='about'&&state.aboutTab==='sheets'))weiter();},
+    status:value=>{if(!current())return;const redraw=parentLoadNotice!==null||value.state!=='ready';parentLoadNotice=value.state==='ready'?null:value;if(redraw&&state.screen==='about'&&state.aboutTab==='sheets')parentLoadingAuffrischen();}
   });
   parentLoading.start();
+}
+function parentLoadingAuffrischen(){
+  if(!parentAccess||state.aboutTab!=='sheets')return;
+  const body=$('#aboutBody'),reading=readingState(body,window),old=body.querySelector('[data-parent-load-notice]'),html=parentLoadingHTML();
+  if(old){if(html)old.outerHTML=html;else old.remove();}
+  else if(html){const header=body.querySelector('.bq-parent-head');if(header)header.insertAdjacentHTML('afterend',html);else body.insertAdjacentHTML('afterbegin',html);}
+  body.querySelector('[data-parent-load-retry]')?.addEventListener('click',()=>parentLoading?.start());
+  body.querySelector('[data-parent-load-help]')?.addEventListener('click',event=>{event.preventDefault();navigateParent('#eltern/hilfe/BQ-3001');});
+  bqPresent(body);restoreReading(body,window,reading);
 }
 function parentLoadingHTML(){
   if(!parentAccess||!parentLoadNotice)return '';const de=PL()==='de',error=parentLoadNotice.state==='error';
@@ -26163,12 +26409,13 @@ function adultHideOnChildDevice(){
 }
 /* "Log out" of a grown-up: his session and his key copy leave this device; a child logged in here stays */
 function parentAbmelden(){
+  let removed=Promise.resolve(true);
   schoolEvaluationCancel();
   schoolEvaluationNotice=null;
   pendingRoute=null;
   store.del('adultUnlock');
-  if(accountsOn()){ if(KONTO_UI){ kontoBlatt=null; if(adultUser) kontoAbmelden((accByRef({user:adultUser.user})||{}).id); } store.del('adultSession'); restoreRealChild(); }
-  parentLock(); renderParentGate();
+  if(accountsOn()){ if(KONTO_UI){ kontoBlatt=null; if(adultUser) removed=kontoAbmelden((accByRef({user:adultUser.user})||{}).id); } store.del('adultSession'); restoreRealChild(); }
+  parentLock(); renderParentGate();return removed;
 }
 /* ---------- ⚙ sections ---------- */
 const kontoZeit = iso => { if(!iso) return '–'; const d=new Date(iso); return fmtDay(dayKey(d))+' '+pad(d.getHours())+':'+pad(d.getMinutes()); };
@@ -26364,6 +26611,7 @@ function kontoLokalWeg(id, familie){
   kontoOhne('bqt_personEvents', o=>{ delete o[id]; });
   kontoOhne('bqt_abgleich', o=>{ delete o['person:'+id]; });
   kontoOhneEintraege('bqt_abgleichVerworfen', v=>v.bereich==='person:'+id);
+  forgetSyncRejectionAreas(kontoOperation?.ablage||kontoAblage,['person:'+id]);
   if(familie) kontoFamilieWeg(familie);
   if(typeof indexedDB!=='undefined') try{ indexedDB.deleteDatabase('bqt_audio__'+id); }catch(e){}
 }
@@ -26372,6 +26620,7 @@ function kontoFamilieWeg(f){
   kontoOhne('bqt_abgleich', o=>{ delete o['familie:'+f]; });
   kontoOhne('bqt_familyEvents', o=>{ delete o[f]; });
   kontoOhneEintraege('bqt_abgleichVerworfen', v=>v.bereich==='familie:'+f);
+  forgetSyncRejectionAreas(kontoOperation?.ablage||kontoAblage,['familie:'+f]);
 }
 /* device storage helpers: an object without some keys / a list without some entries (written only if something went) */
 function kontoOhne(lk, f){ try{ const o=JSON.parse(localStorage.getItem(lk)||'null'); if(o && typeof o==='object' && !Array.isArray(o)){ const n=Object.keys(o).length; f(o); if(Object.keys(o).length!==n) localStorage.setItem(lk, JSON.stringify(o)); } }catch(e){} }
@@ -26423,7 +26672,7 @@ function kontoBinden(body){
   form('#kKindForm',()=>{const b=kontoBlatt,anzeige=first.value.trim(),login=anmName(loginField.value);b.anzeige=anzeige;b.login=loginField.value;if(!anzeige)return;if(!login){q('#kMsg').hidden=false;q('#kMsg').textContent=kontoHinweisNamen(de);return;}kontoSchritt('#kKindGo',()=>kontoEinladen((z,me)=>anmKindAnlegen({zugang:z,ablage:localStorage,konto:me,anmeldename:login,anzeigename:anzeige,now:Date.now()}),{zweck:'kind',name:anzeige}),err=>{if(err?.code!=='name-vergeben')return false;b.loginTaken=true;const field=q('#kKindLogin');field.setAttribute('aria-invalid','true');const error=q('#kKindLoginErr');error.hidden=false;error.textContent=de?'Dieser Benutzername ist schon vergeben. Bitte wählen Sie einen anderen.':'This user name is already taken. Please choose another one.';field.focus();return true;});});
   form('#kElternForm',()=>{ const login=anmName(q('#kElternLogin').value); if(!login){ q('#kMsg').textContent=kontoHinweisNamen(de); return; } kontoSchritt('#kElternGo', ()=>kontoEinladen((z,me)=>anmElternEinladen({zugang:z, ablage:localStorage, konto:me, anmeldename:login, now:Date.now()}), {zweck:'eltern', name:login})); });
   form('#kAdminForm',()=>{ const login=anmName(q('#kAdminLogin').value), display=q('#kAdminDisplay').value.trim().slice(0,40), sprache=q('#kAdminLang').value==='en'?'en':'de'; if(!login){ q('#kMsg').textContent=kontoHinweisNamen(de); return; } kontoSchritt('#kAdminGo', ()=>kontoEinladen((z,me)=>anmAdminElternEinladen({zugang:z, ablage:localStorage, konto:me, anmeldename:login, anzeigename:display, now:Date.now()}), {zweck:'adminEltern', name:display||login, display, sprache})); });
-  an('#kKindHier',()=>{const b=kontoBlatt;if(!parentAccess||!b||b.art!=='qr'||b.zweck!=='kind'||b.fertig)return;const start={anmeldename:b.login,code:b.code,fingerabdruck:b.fp};parentAbmelden();kontoLinkOeffnen({start,zugang:null});});
+  an('#kKindHier',async()=>{const b=kontoBlatt;if(!parentAccess||!b||b.art!=='qr'||b.zweck!=='kind'||b.fertig)return;const start={anmeldename:b.login,code:b.code,fingerabdruck:b.fp},T=loginTxt(true),removed=parentAbmelden(),epoch=parentEpoch;const ok=await removed;if(parentEpoch!==epoch)return;if(!ok){showLogin('adult',{meldung:T.noStore});return;}kontoLinkOeffnen({start,zugang:null});});
   an('#kQrFertig',()=>kontoBlattZeigen(null));
   // Parent invitation file: an HTML file with QR code and link, saved or shared by the grown-up.
   an('#kQrMail',async e=>{ const b=kontoBlatt,trigger=e.currentTarget; if(!b || b.art!=='qr') return; const link=anmEinladungslink(location.href, {zugang:anmZugangscode(KONTO_SPEICHER, localStorage), anmeldename:b.login, code:b.code, fingerabdruck:b.fp}); const m=anmEinladungMail({link, qr:anmQr(link, b.zweck==='adminEltern'?'Invitation for parent':'Invitation'), anmeldename:b.login, bis:b.bis, sprache:b.zweck==='adminEltern'?(b.sprache||'de'):(de?'de':'en')}); if(!await askParentExit(trigger,'invitation'))return; kontoDateiSichern(m.html, m.dateiname, 'text/html', de, q('#kMsg'),trigger,true); });
@@ -26655,8 +26904,9 @@ function schoolSubjectHTML(key){
   const d=schoolData(); if(!d) return '';
   const de=PL()==='de', L=de?'de':'en', T=schoolTexts(de), per=schoolRatings(d), sub=SUBJECTS.find(x=>x.key===key), mine=questsIn(sub);
   const stds=Object.keys(per).filter(s=>stdSubject(s)===key).sort();
+  const headers=['Standard',T.now,T.quests];
   const rows=stds.map(s=>{ const l=per[s], k=SL[l[0].r]||'na', qs=(schoolStandardInfo(s)?.quests||[]).filter(q=>WORLDS[q]).map(q=>esc(WORLDS[q].name)).join(', ');
-    return `<tr><td>${esc((de?STANDARD_TEXT:STANDARD_TEXT_EN)[s]||s)}</td><td>${pChip(k)} <span class="small">${fmtDay(l[0].day)}</span>${l[1]?`<br><span class="small">${T.before}: ${PSTAND[L][SL[l[1].r]]} (${fmtDay(l[1].day)})</span>`:''}</td><td class="small">${qs||esc(schoolStandardNoQuest(de))}</td></tr>`; }).join('');
+    return `<tr><td data-bq-table-label="${esc(headers[0])}">${esc((de?STANDARD_TEXT:STANDARD_TEXT_EN)[s]||s)}</td><td data-bq-table-label="${esc(headers[1])}">${pChip(k)} <span class="small">${fmtDay(l[0].day)}</span>${l[1]?`<br><span class="small">${T.before}: ${PSTAND[L][SL[l[1].r]]} (${fmtDay(l[1].day)})</span>`:''}</td><td class="small" data-bq-table-label="${esc(headers[2])}">${qs||esc(schoolStandardNoQuest(de))}</td></tr>`; }).join('');
   const steps=recentEvaluations(d).filter(t=>t.next && t.next[L] && (AREA_SUBJECT[t.area]===key || (t.focusNext||[]).some(q=>mine.includes(q)))).map(t=>{
     const f=(t.focusNext||[]).filter(q=>WORLDS[q] && mine.includes(q));
     return `<li><b>${fmtDay(t.day)} · ${esc(t.title)}:</b> <span class="pssource-text">${esc(t.next[L])}</span>${f.length?`<br><span class="small">${de?'Daraus im automatischen Fokus':'In the automatic focus because of this'}: ${f.map(q=>esc(WORLDS[q].name)).join(', ')}</span>`:''}</li>`; }).join('');
@@ -26664,7 +26914,7 @@ function schoolSubjectHTML(key){
   const atl=key==='learner' ? d.tasks.filter(t=>t.atl && Object.keys(t.atl).length).map(t=>`<h4 class="psub">${esc(schoolAssessmentHeading(t,T))}</h4><p class="small">${T.atlKey}</p><ul>${Object.entries(t.atl).map(([a,v])=>`<li>${esc(a)}: <b>${esc(v)}</b> <span class="small">(${esc(t.title)}, ${fmtDay(t.day)})</span></li>`).join('')}</ul>`).join('') : '';
   if(!rows && !steps && !atl && !gapsSubjectHTML(key)) return '';
   return `<div class="bq-card pcard pschool" id="pSchool"><h3>🏫 ${de?'Aus der Schule':'From school'}</h3><p class="small">${de?'Von der Lernplattform übernommen, Stand':'From the learning platform, as of'} ${fmtDay(d.asOf)}. ${de?'Learning goals mit Consolidating (C) oder Requires support (RS) übt Big Quest, bis sie geschlossen sind.':'Big Quest practices learning goals rated Consolidating (C) or Requires support (RS) until they are closed.'}</p>`
-    +(rows?`<div class="tablewrap"><table class="dt"><thead><tr><th>Standard</th><th>${T.now}</th><th>${T.quests}</th></tr></thead><tbody>${rows}</tbody></table></div>`:'')
+    +(rows?`<div class="tablewrap"><table class="dt"><thead><tr>${headers.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`:'')
     +(steps?`<h4 class="psub">${T.next}</h4><ul class="psteps">${steps}</ul>`:'')
     +gapsSubjectHTML(key,true)
     +atl+`</div>`;
@@ -28042,7 +28292,7 @@ function boot(data){
   renderLoginHero();
   // the person keys kept on this device (IndexedDB) back into memory; then the children of the parents here, a sync and
   // one every minute (task "Einladungen - Oberflaeche")
-  if(KONTO_UI) kontoKeysReady=kontoSchluesselLaden().then(()=>{ const vor=kontoKinderText(); kontoKontenAuffrischen(); kontoNeuZeichnen(vor!==kontoKinderText()); kontoAbgleich(); kontoTaktStarten(); });
+  if(KONTO_UI) kontoKeysReady=kontoSchluesselLaden().then(loaded=>{if(!loaded)return; const vor=kontoKinderText(); kontoKontenAuffrischen(); kontoNeuZeichnen(vor!==kontoKinderText()); kontoAbgleich(); kontoTaktStarten(); });
   renderHome();
   if(data && data.screen==='play' && Array.isArray(data.round) && data.round.length && WORLDS[data.world]){
     Object.assign(state, data); state.answered=false; state.typed=''; state.picked=[];
